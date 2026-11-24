@@ -70,5 +70,23 @@ const changelog = fs.existsSync(path.join(root, changelogFile)) ? readJson(chang
 changelog[version] = entry;
 writeJson(changelogFile, changelog);
 
+
+// Also write a readable CHANGELOG.md (newest first, every language) so the texts are easy to copy
+// when `homey app publish` asks for a changelog.
+const LANG_NAMES = { en: 'English', nl: 'Nederlands', de: 'Deutsch', fr: 'Français', it: 'Italiano', sv: 'Svenska', no: 'Norsk', es: 'Español', da: 'Dansk', ru: 'Русский', pl: 'Polski', ko: '한국어', ar: 'العربية' };
+const versions = Object.keys(changelog).sort((a, b) => {
+  const pa = a.split('.').map(Number); const pb = b.split('.').map(Number);
+  for (let i = 0; i < 3; i += 1) if (pa[i] !== pb[i]) return pb[i] - pa[i];
+  return 0;
+});
+let md = '# Changelog\n\nThese texts are also stored in `.homeychangelog.json`, which `homey app publish` reads automatically for the current version.\n';
+for (const v of versions) {
+  md += `\n## ${v}\n`;
+  for (const lang of Object.keys(LANG_NAMES)) {
+    if (changelog[v][lang]) md += `\n**${LANG_NAMES[lang]} (${lang})**\n${changelog[v][lang]}\n`;
+  }
+}
+fs.writeFileSync(path.join(root, 'CHANGELOG.md'), md);
+
 console.log(`Version set to ${version}`);
 console.log('Next: homey app validate --level publish   then   homey app publish');

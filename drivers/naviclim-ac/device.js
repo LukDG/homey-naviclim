@@ -9,6 +9,12 @@ require('../../lib/AtlanticManufacturerCluster');
 const ENDPOINT = 1;
 const POLL_INTERVAL_MS = 60 * 1000;
 
+// Standard thermostat_mode as understood by Google Home, Apple Home and Alexa: only off, heat, cool, auto.
+// Dry is a cooling-type mode; fan only has no equivalent and is shown as auto.
+const THERMOSTAT_MODE = {
+  off: 'off', auto: 'auto', cool: 'cool', heat: 'heat', dry: 'cool', fan_only: 'auto',
+};
+
 // Homey capability value  <->  ZCL value
 const MODE_TO_ZCL = {
   off: 'off', auto: 'auto', cool: 'cool', heat: 'heat', dry: 'dry', fan_only: 'fanOnly',
@@ -43,15 +49,23 @@ class NaviclimAcDevice extends ZigBeeDevice {
     const savedLouver = this.getStoreValue('louver');
     if (savedLouver) this.setCapabilityValue('ac_louver', savedLouver).catch(this.error);
 
+    // Standard capabilities that Google Home, Apple Home and Alexa understand (added for existing devices too).
+    for (const cap of ['thermostat_mode', 'target_temperature', 'ac_status']) {
+      if (!this.hasCapability(cap)) await this.addCapability(cap);
+    }
+    await this.setCapabilityOptions('thermostat_mode', { uiComponent: null }).catch(this.error); // ac_mode is the control in Homey
+    await this.setCapabilityOptions('target_temperature', { min: 16, max: 30, step: 0.5 }).catch(this.error);
+    await this._applyDeviceClass(this.getSetting('device_class'));
+
     // --- Homey -> device ---
     this.registerCapabilityListener('onoff', (v) => this._setPower(v));
     this.registerCapabilityListener('ac_mode', (v) => this.setMode(v));
     this.registerCapabilityListener('ac_fan_speed', (v) => this.setFanSpeed(v));
     this.registerCapabilityListener('ac_louver', (v) => this.setLouver(v));
-    this.registerCapabilityListener('target_temperature.cooling', (v) => this.thermostat
-      .writeAttributes({ occupiedCoolingSetpoint: Math.round(v * 100) }));
-    this.registerCapabilityListener('target_temperature.heating', (v) => this.thermostat
-      .writeAttributes({ occupiedHeatingSetpoint: Math.round(v * 100) }));
+    this.registerCapabilityListener('thermostat_mode', (v) => this._setThermostatMode(v));
+    this.registerCapabilityListener('target_temperature', (v) => this.setMainTarget(v));
+    this.registerCapabilityListener('target_temperature.cooling', (v) => this.setTargetTemperature('cooling', v));
+    this.registerCapabilityListener('target_temperature.heating', (v) => this.setTargetTemperature('heating', v));
 
     // --- device -> Homey ---
     this.thermostat.on('attr.localTemperature', (v) => this._onLocalTemperature(v));
@@ -147,7 +161,9 @@ class NaviclimAcDevice extends ZigBeeDevice {
   _onSetpoint(kind, raw) {
     this._lastSeen = Date.now();
     if (typeof raw !== 'number') return;
+    this._setpoints = { ...this._setpoints, [kind]: raw / 100 };
     this.setCapabilityValue(`target_temperature.${kind}`, raw / 100).catch(this.error);
+    this._syncStandardCapabilities();
   }
 
   _onSystemMode(zclMode) {
@@ -157,6 +173,7 @@ class NaviclimAcDevice extends ZigBeeDevice {
       this._setOn(false, 'off');
       this.setCapabilityValue('onoff', false).catch(this.error);
       this.setCapabilityValue('ac_mode', 'off').catch(this.error);
+      this._syncStandardCapabilities();
       return;
     }
     const mode = ZCL_TO_MODE[zclMode];
@@ -167,7 +184,61 @@ class NaviclimAcDevice extends ZigBeeDevice {
     this.setStoreValue('lastActiveMode', mode).catch(this.error);
     this.setCapabilityValue('onoff', true).catch(this.error);
     this.setCapabilityValue('ac_mode', mode).catch(this.error);
+    this._syncStandardCapabilities();
     this._enforceOnPeers(mode);
+  }
+
+  // ------------------------------------------- standard capabilities (Google Home, Apple Home, Alexa)
+
+  // The standard target temperature follows the active mode: heating setpoint in heat mode, cooling setpoint otherwise.
+  _mainKind() {
+    return this._modeNow() === 'heat' ? 'heating' : 'cooling';
+  }
+
+  _syncStandardCapabilities() {
+    const mode = this._isOn() ? this._modeNow() : 'off';
+    this.setCapabilityValue('thermostat_mode', THERMOSTAT_MODE[mode] || 'auto').catch(this.error);
+    const kind = this._mainKind();
+    const setpoint = (this._setpoints || {})[kind] !== undefined
+      ? this._setpoints[kind]
+      : this.getCapabilityValue(`target_temperature.${kind}`);
+    if (typeof setpoint === 'number') this.setCapabilityValue('target_temperature', setpoint).catch(this.error);
+    this._updateStatusText(mode, setpoint);
+  }
+
+  // One line with the mode and its target temperature, e.g. "Heat 27°" or "Cool 22.5°" (in the language of Homey).
+  // Off and fan only have no target temperature.
+  _updateStatusText(mode, setpoint) {
+    if (!this.hasCapability('ac_status')) return;
+    let text = this.homey.__(`status.modes.${mode}`);
+    if (mode !== 'off' && mode !== 'fan_only' && typeof setpoint === 'number') {
+      let value = String(Math.round(setpoint * 10) / 10);
+      if (!['en', 'ko'].includes(this.homey.i18n.getLanguage())) value = value.replace('.', ',');
+      text = `${text} ${value}°`;
+    }
+    this.setCapabilityValue('ac_status', text).catch(this.error);
+  }
+
+  // thermostat_mode: off, heat, cool or auto (what voice assistants send). Heat/cool/auto also switch the unit on.
+  _setThermostatMode(value) {
+    if (value === 'off') return this._setPower(false);
+    return this.setMode(value);
+  }
+
+  setMainTarget(value) {
+    return this.setTargetTemperature(this._mainKind(), value);
+  }
+
+  // Device class: "thermostat" is understood best by voice assistants, "airconditioning" is Homey's own AC class.
+  async _applyDeviceClass(wanted) {
+    const deviceClass = wanted === 'airconditioning' ? 'airconditioning' : 'thermostat';
+    if (this.getClass() === deviceClass) return;
+    try {
+      await this.setClass(deviceClass);
+      this.log(`Device class set to ${deviceClass}`);
+    } catch (err) {
+      this.error('Could not set the device class:', err.message);
+    }
   }
 
   _onFanMode(zclFan) {
@@ -340,7 +411,10 @@ class NaviclimAcDevice extends ZigBeeDevice {
     }
   }
 
-  async onSettings({ changedKeys }) {
+  async onSettings({ newSettings, changedKeys }) {
+    if (changedKeys.includes('device_class')) {
+      await this._applyDeviceClass(newSettings.device_class);
+    }
     if (changedKeys.includes('group')) {
       // The new settings are stored after this method returns; then the master of the group re-checks its followers.
       this.homey.setTimeout(() => {
@@ -387,7 +461,9 @@ class NaviclimAcDevice extends ZigBeeDevice {
     await this.thermostat.writeAttributes({
       [heating ? 'occupiedHeatingSetpoint' : 'occupiedCoolingSetpoint']: Math.round(rounded * 100),
     });
+    this._setpoints = { ...this._setpoints, [kind]: rounded };
     await this.setCapabilityValue(`target_temperature.${kind}`, rounded);
+    this._syncStandardCapabilities();
   }
 
   async setFanSpeed(speed) {

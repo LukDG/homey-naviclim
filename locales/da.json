@@ -8,5 +8,15 @@
     "yield_off_cool": "{{device}} blev slukket: hovedenheden {{master}} begyndte at køle eller affugte (gruppe {{group}}), og køling eller affugtning kan ikke køre samtidig med varme på én udedel.",
     "yield_fan_heat": "{{device}} blev sat til kun ventilator: hovedenheden {{master}} begyndte at varme (gruppe {{group}}), og varme kan ikke køre samtidig med køling eller affugtning på én udedel.",
     "yield_fan_cool": "{{device}} blev sat til kun ventilator: hovedenheden {{master}} begyndte at køle eller affugte (gruppe {{group}}), og køling eller affugtning kan ikke køre samtidig med varme på én udedel."
+  },
+  "status": {
+    "modes": {
+      "off": "Fra",
+      "auto": "Auto",
+      "cool": "Køling",
+      "heat": "Varme",
+      "dry": "Affugtning",
+      "fan_only": "Kun ventilator"
+    }
   }
 }

@@ -1,7 +1,6 @@
 {
-  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "be.lukdg.naviclim",
-  "version": "2026.1114.1",
+  "version": "2026.1124.2",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "platforms": [
@@ -23,19 +22,19 @@
     "ar": "Naviclim"
   },
   "description": {
-    "en": "Local control for Atlantic and Fujitsu General air conditioners",
-    "nl": "Lokale bediening voor Atlantic- en Fujitsu General-airco’s",
-    "de": "Lokale Steuerung für Klimaanlagen von Atlantic und Fujitsu General",
-    "fr": "Contrôle local des climatiseurs Atlantic et Fujitsu General",
-    "it": "Controllo locale per condizionatori Atlantic e Fujitsu General",
-    "sv": "Lokal styrning av luftkonditionering från Atlantic och Fujitsu General",
-    "no": "Lokal styring av klimaanlegg fra Atlantic og Fujitsu General",
-    "es": "Control local para aires acondicionados Atlantic y Fujitsu General",
-    "da": "Lokal styring af aircondition fra Atlantic og Fujitsu General",
-    "ru": "Локальное управление кондиционерами Atlantic и Fujitsu General",
-    "pl": "Lokalne sterowanie klimatyzatorami Atlantic i Fujitsu General",
-    "ko": "Atlantic 및 Fujitsu General 에어컨을 로컬로 제어",
-    "ar": "تحكم محلي في مكيفات Atlantic وFujitsu General"
+    "en": "Perfect comfort in every room, all year round",
+    "nl": "Perfect comfort in elke kamer, het hele jaar door",
+    "de": "Perfekter Komfort in jedem Raum, das ganze Jahr",
+    "fr": "Un confort parfait dans chaque pièce, toute l’année",
+    "it": "Comfort perfetto in ogni stanza, tutto l’anno",
+    "sv": "Perfekt komfort i varje rum, året runt",
+    "no": "Perfekt komfort i hvert rom, hele året",
+    "es": "Confort perfecto en cada habitación, todo el año",
+    "da": "Perfekt komfort i hvert rum, hele året",
+    "ru": "Идеальный комфорт в каждой комнате круглый год",
+    "pl": "Idealny komfort w każdym pokoju, przez cały rok",
+    "ko": "일 년 내내 모든 방에서 완벽한 쾌적함",
+    "ar": "راحة مثالية في كل غرفة على مدار العام"
   },
   "category": [
     "climate"
@@ -150,7 +149,369 @@
       "Atlantic"
     ]
   },
-  "support": "https://github.com/LukDG",
+  "support": "https://github.com/LukDG/homey-naviclim/issues",
+  "capabilities": {
+    "ac_fan_speed": {
+      "type": "enum",
+      "title": {
+        "en": "Fan speed",
+        "nl": "Ventilatorsnelheid",
+        "de": "Lüfterstufe",
+        "fr": "Vitesse du ventilateur",
+        "it": "Velocità ventola",
+        "sv": "Fläkthastighet",
+        "no": "Viftehastighet",
+        "es": "Velocidad del ventilador",
+        "da": "Ventilatorhastighed",
+        "ru": "Скорость вентилятора",
+        "pl": "Prędkość wentylatora",
+        "ko": "풍량",
+        "ar": "سرعة المروحة"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "values": [
+        {
+          "id": "auto",
+          "title": {
+            "en": "Auto",
+            "nl": "Auto",
+            "de": "Auto",
+            "fr": "Auto",
+            "it": "Auto",
+            "sv": "Auto",
+            "no": "Auto",
+            "es": "Auto",
+            "da": "Auto",
+            "ru": "Авто",
+            "pl": "Auto",
+            "ko": "자동",
+            "ar": "تلقائي"
+          }
+        },
+        {
+          "id": "1",
+          "title": {
+            "en": "1 (quiet)",
+            "nl": "1 (stil)",
+            "de": "1 (leise)",
+            "fr": "1 (silencieux)",
+            "it": "1 (silenzioso)",
+            "sv": "1 (tyst)",
+            "no": "1 (stille)",
+            "es": "1 (silencioso)",
+            "da": "1 (lydløs)",
+            "ru": "1 (тихий)",
+            "pl": "1 (cichy)",
+            "ko": "1 (저소음)",
+            "ar": "1 (هادئ)"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "2",
+            "nl": "2",
+            "de": "2",
+            "fr": "2",
+            "it": "2",
+            "sv": "2",
+            "no": "2",
+            "es": "2",
+            "da": "2",
+            "ru": "2",
+            "pl": "2",
+            "ko": "2",
+            "ar": "2"
+          }
+        },
+        {
+          "id": "3",
+          "title": {
+            "en": "3",
+            "nl": "3",
+            "de": "3",
+            "fr": "3",
+            "it": "3",
+            "sv": "3",
+            "no": "3",
+            "es": "3",
+            "da": "3",
+            "ru": "3",
+            "pl": "3",
+            "ko": "3",
+            "ar": "3"
+          }
+        },
+        {
+          "id": "4",
+          "title": {
+            "en": "4",
+            "nl": "4",
+            "de": "4",
+            "fr": "4",
+            "it": "4",
+            "sv": "4",
+            "no": "4",
+            "es": "4",
+            "da": "4",
+            "ru": "4",
+            "pl": "4",
+            "ko": "4",
+            "ar": "4"
+          }
+        }
+      ]
+    },
+    "ac_louver": {
+      "type": "enum",
+      "title": {
+        "en": "Louver position",
+        "nl": "Lamelpositie",
+        "de": "Lamellenposition",
+        "fr": "Position du volet",
+        "it": "Posizione delle alette",
+        "sv": "Lamellposition",
+        "no": "Lamellposisjon",
+        "es": "Posición de las lamas",
+        "da": "Lamelposition",
+        "ru": "Положение жалюзи",
+        "pl": "Pozycja lamel",
+        "ko": "루버 위치",
+        "ar": "موضع الشفرات"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "values": [
+        {
+          "id": "quarter_open",
+          "title": {
+            "en": "Quarter open",
+            "nl": "Kwart open",
+            "de": "Viertel offen",
+            "fr": "Ouvert au quart",
+            "it": "Aperto un quarto",
+            "sv": "Fjärdedels öppen",
+            "no": "Kvart åpen",
+            "es": "Un cuarto abierto",
+            "da": "Kvart åben",
+            "ru": "Открыто на четверть",
+            "pl": "Otwarte w ćwierci",
+            "ko": "1/4 열림",
+            "ar": "ربع مفتوح"
+          }
+        },
+        {
+          "id": "half_open",
+          "title": {
+            "en": "Half open",
+            "nl": "Half open",
+            "de": "Halb offen",
+            "fr": "Ouvert à moitié",
+            "it": "Aperto a metà",
+            "sv": "Halvöppen",
+            "no": "Halvåpen",
+            "es": "Medio abierto",
+            "da": "Halvåben",
+            "ru": "Открыто наполовину",
+            "pl": "Otwarte do połowy",
+            "ko": "1/2 열림",
+            "ar": "نصف مفتوح"
+          }
+        },
+        {
+          "id": "three_quarters_open",
+          "title": {
+            "en": "Three-quarters open",
+            "nl": "Driekwart open",
+            "de": "Dreiviertel offen",
+            "fr": "Ouvert aux trois quarts",
+            "it": "Aperto tre quarti",
+            "sv": "Tre fjärdedelar öppen",
+            "no": "Tre kvart åpen",
+            "es": "Tres cuartos abierto",
+            "da": "Tre kvart åben",
+            "ru": "Открыто на три четверти",
+            "pl": "Otwarte w trzech czwartych",
+            "ko": "3/4 열림",
+            "ar": "ثلاثة أرباع مفتوح"
+          }
+        },
+        {
+          "id": "fully_open",
+          "title": {
+            "en": "Fully open",
+            "nl": "Volledig open",
+            "de": "Ganz offen",
+            "fr": "Complètement ouvert",
+            "it": "Completamente aperto",
+            "sv": "Helt öppen",
+            "no": "Helt åpen",
+            "es": "Totalmente abierto",
+            "da": "Helt åben",
+            "ru": "Полностью открыто",
+            "pl": "Całkowicie otwarte",
+            "ko": "완전 열림",
+            "ar": "مفتوح بالكامل"
+          }
+        }
+      ]
+    },
+    "ac_mode": {
+      "type": "enum",
+      "title": {
+        "en": "Mode",
+        "nl": "Modus",
+        "de": "Modus",
+        "fr": "Mode",
+        "it": "Modalità",
+        "sv": "Läge",
+        "no": "Modus",
+        "es": "Modo",
+        "da": "Tilstand",
+        "ru": "Режим",
+        "pl": "Tryb",
+        "ko": "모드",
+        "ar": "الوضع"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "values": [
+        {
+          "id": "off",
+          "title": {
+            "en": "Off",
+            "nl": "Uit",
+            "de": "Aus",
+            "fr": "Arrêt",
+            "it": "Spento",
+            "sv": "Av",
+            "no": "Av",
+            "es": "Apagado",
+            "da": "Fra",
+            "ru": "Выкл.",
+            "pl": "Wył.",
+            "ko": "끔",
+            "ar": "إيقاف"
+          }
+        },
+        {
+          "id": "auto",
+          "title": {
+            "en": "Auto",
+            "nl": "Auto",
+            "de": "Auto",
+            "fr": "Auto",
+            "it": "Auto",
+            "sv": "Auto",
+            "no": "Auto",
+            "es": "Auto",
+            "da": "Auto",
+            "ru": "Авто",
+            "pl": "Auto",
+            "ko": "자동",
+            "ar": "تلقائي"
+          }
+        },
+        {
+          "id": "cool",
+          "title": {
+            "en": "Cool",
+            "nl": "Koelen",
+            "de": "Kühlen",
+            "fr": "Froid",
+            "it": "Raffreddamento",
+            "sv": "Kyla",
+            "no": "Kjøling",
+            "es": "Frío",
+            "da": "Køling",
+            "ru": "Охлаждение",
+            "pl": "Chłodzenie",
+            "ko": "냉방",
+            "ar": "تبريد"
+          }
+        },
+        {
+          "id": "heat",
+          "title": {
+            "en": "Heat",
+            "nl": "Verwarmen",
+            "de": "Heizen",
+            "fr": "Chaud",
+            "it": "Riscaldamento",
+            "sv": "Värme",
+            "no": "Varme",
+            "es": "Calor",
+            "da": "Varme",
+            "ru": "Обогрев",
+            "pl": "Grzanie",
+            "ko": "난방",
+            "ar": "تدفئة"
+          }
+        },
+        {
+          "id": "dry",
+          "title": {
+            "en": "Dry",
+            "nl": "Ontvochtigen",
+            "de": "Entfeuchten",
+            "fr": "Déshumidification",
+            "it": "Deumidificazione",
+            "sv": "Avfuktning",
+            "no": "Avfukting",
+            "es": "Deshumidificar",
+            "da": "Affugtning",
+            "ru": "Осушение",
+            "pl": "Osuszanie",
+            "ko": "제습",
+            "ar": "إزالة الرطوبة"
+          }
+        },
+        {
+          "id": "fan_only",
+          "title": {
+            "en": "Fan only",
+            "nl": "Alleen ventilator",
+            "de": "Nur Lüfter",
+            "fr": "Ventilation seule",
+            "it": "Solo ventilazione",
+            "sv": "Endast fläkt",
+            "no": "Kun vifte",
+            "es": "Solo ventilador",
+            "da": "Kun ventilator",
+            "ru": "Только вентилятор",
+            "pl": "Tylko wentylator",
+            "ko": "송풍",
+            "ar": "مروحة فقط"
+          }
+        }
+      ]
+    },
+    "ac_status": {
+      "type": "string",
+      "title": {
+        "en": "Status",
+        "nl": "Status",
+        "de": "Status",
+        "fr": "État",
+        "it": "Stato",
+        "sv": "Status",
+        "no": "Status",
+        "es": "Estado",
+        "da": "Status",
+        "ru": "Состояние",
+        "pl": "Stan",
+        "ko": "상태",
+        "ar": "الحالة"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    }
+  },
   "flow": {
     "actions": [
       {
@@ -1233,369 +1594,8 @@
           ]
         }
       ],
-      "id": "naviclim-ac"
+      "id": "naviclim-ac",
+      "icon": "/drivers/naviclim-ac/assets/icon.svg"
     }
-  ],
-  "capabilities": {
-    "ac_fan_speed": {
-      "type": "enum",
-      "title": {
-        "en": "Fan speed",
-        "nl": "Ventilatorsnelheid",
-        "de": "Lüfterstufe",
-        "fr": "Vitesse du ventilateur",
-        "it": "Velocità ventola",
-        "sv": "Fläkthastighet",
-        "no": "Viftehastighet",
-        "es": "Velocidad del ventilador",
-        "da": "Ventilatorhastighed",
-        "ru": "Скорость вентилятора",
-        "pl": "Prędkość wentylatora",
-        "ko": "풍량",
-        "ar": "سرعة المروحة"
-      },
-      "getable": true,
-      "setable": true,
-      "uiComponent": "picker",
-      "values": [
-        {
-          "id": "auto",
-          "title": {
-            "en": "Auto",
-            "nl": "Auto",
-            "de": "Auto",
-            "fr": "Auto",
-            "it": "Auto",
-            "sv": "Auto",
-            "no": "Auto",
-            "es": "Auto",
-            "da": "Auto",
-            "ru": "Авто",
-            "pl": "Auto",
-            "ko": "자동",
-            "ar": "تلقائي"
-          }
-        },
-        {
-          "id": "1",
-          "title": {
-            "en": "1 (quiet)",
-            "nl": "1 (stil)",
-            "de": "1 (leise)",
-            "fr": "1 (silencieux)",
-            "it": "1 (silenzioso)",
-            "sv": "1 (tyst)",
-            "no": "1 (stille)",
-            "es": "1 (silencioso)",
-            "da": "1 (lydløs)",
-            "ru": "1 (тихий)",
-            "pl": "1 (cichy)",
-            "ko": "1 (저소음)",
-            "ar": "1 (هادئ)"
-          }
-        },
-        {
-          "id": "2",
-          "title": {
-            "en": "2",
-            "nl": "2",
-            "de": "2",
-            "fr": "2",
-            "it": "2",
-            "sv": "2",
-            "no": "2",
-            "es": "2",
-            "da": "2",
-            "ru": "2",
-            "pl": "2",
-            "ko": "2",
-            "ar": "2"
-          }
-        },
-        {
-          "id": "3",
-          "title": {
-            "en": "3",
-            "nl": "3",
-            "de": "3",
-            "fr": "3",
-            "it": "3",
-            "sv": "3",
-            "no": "3",
-            "es": "3",
-            "da": "3",
-            "ru": "3",
-            "pl": "3",
-            "ko": "3",
-            "ar": "3"
-          }
-        },
-        {
-          "id": "4",
-          "title": {
-            "en": "4",
-            "nl": "4",
-            "de": "4",
-            "fr": "4",
-            "it": "4",
-            "sv": "4",
-            "no": "4",
-            "es": "4",
-            "da": "4",
-            "ru": "4",
-            "pl": "4",
-            "ko": "4",
-            "ar": "4"
-          }
-        }
-      ]
-    },
-    "ac_louver": {
-      "type": "enum",
-      "title": {
-        "en": "Louver position",
-        "nl": "Lamelpositie",
-        "de": "Lamellenposition",
-        "fr": "Position du volet",
-        "it": "Posizione delle alette",
-        "sv": "Lamellposition",
-        "no": "Lamellposisjon",
-        "es": "Posición de las lamas",
-        "da": "Lamelposition",
-        "ru": "Положение жалюзи",
-        "pl": "Pozycja lamel",
-        "ko": "루버 위치",
-        "ar": "موضع الشفرات"
-      },
-      "getable": true,
-      "setable": true,
-      "uiComponent": "picker",
-      "values": [
-        {
-          "id": "quarter_open",
-          "title": {
-            "en": "Quarter open",
-            "nl": "Kwart open",
-            "de": "Viertel offen",
-            "fr": "Ouvert au quart",
-            "it": "Aperto un quarto",
-            "sv": "Fjärdedels öppen",
-            "no": "Kvart åpen",
-            "es": "Un cuarto abierto",
-            "da": "Kvart åben",
-            "ru": "Открыто на четверть",
-            "pl": "Otwarte w ćwierci",
-            "ko": "1/4 열림",
-            "ar": "ربع مفتوح"
-          }
-        },
-        {
-          "id": "half_open",
-          "title": {
-            "en": "Half open",
-            "nl": "Half open",
-            "de": "Halb offen",
-            "fr": "Ouvert à moitié",
-            "it": "Aperto a metà",
-            "sv": "Halvöppen",
-            "no": "Halvåpen",
-            "es": "Medio abierto",
-            "da": "Halvåben",
-            "ru": "Открыто наполовину",
-            "pl": "Otwarte do połowy",
-            "ko": "1/2 열림",
-            "ar": "نصف مفتوح"
-          }
-        },
-        {
-          "id": "three_quarters_open",
-          "title": {
-            "en": "Three-quarters open",
-            "nl": "Driekwart open",
-            "de": "Dreiviertel offen",
-            "fr": "Ouvert aux trois quarts",
-            "it": "Aperto tre quarti",
-            "sv": "Tre fjärdedelar öppen",
-            "no": "Tre kvart åpen",
-            "es": "Tres cuartos abierto",
-            "da": "Tre kvart åben",
-            "ru": "Открыто на три четверти",
-            "pl": "Otwarte w trzech czwartych",
-            "ko": "3/4 열림",
-            "ar": "ثلاثة أرباع مفتوح"
-          }
-        },
-        {
-          "id": "fully_open",
-          "title": {
-            "en": "Fully open",
-            "nl": "Volledig open",
-            "de": "Ganz offen",
-            "fr": "Complètement ouvert",
-            "it": "Completamente aperto",
-            "sv": "Helt öppen",
-            "no": "Helt åpen",
-            "es": "Totalmente abierto",
-            "da": "Helt åben",
-            "ru": "Полностью открыто",
-            "pl": "Całkowicie otwarte",
-            "ko": "완전 열림",
-            "ar": "مفتوح بالكامل"
-          }
-        }
-      ]
-    },
-    "ac_mode": {
-      "type": "enum",
-      "title": {
-        "en": "Mode",
-        "nl": "Modus",
-        "de": "Modus",
-        "fr": "Mode",
-        "it": "Modalità",
-        "sv": "Läge",
-        "no": "Modus",
-        "es": "Modo",
-        "da": "Tilstand",
-        "ru": "Режим",
-        "pl": "Tryb",
-        "ko": "모드",
-        "ar": "الوضع"
-      },
-      "getable": true,
-      "setable": true,
-      "uiComponent": "picker",
-      "values": [
-        {
-          "id": "off",
-          "title": {
-            "en": "Off",
-            "nl": "Uit",
-            "de": "Aus",
-            "fr": "Arrêt",
-            "it": "Spento",
-            "sv": "Av",
-            "no": "Av",
-            "es": "Apagado",
-            "da": "Fra",
-            "ru": "Выкл.",
-            "pl": "Wył.",
-            "ko": "끔",
-            "ar": "إيقاف"
-          }
-        },
-        {
-          "id": "auto",
-          "title": {
-            "en": "Auto",
-            "nl": "Auto",
-            "de": "Auto",
-            "fr": "Auto",
-            "it": "Auto",
-            "sv": "Auto",
-            "no": "Auto",
-            "es": "Auto",
-            "da": "Auto",
-            "ru": "Авто",
-            "pl": "Auto",
-            "ko": "자동",
-            "ar": "تلقائي"
-          }
-        },
-        {
-          "id": "cool",
-          "title": {
-            "en": "Cool",
-            "nl": "Koelen",
-            "de": "Kühlen",
-            "fr": "Froid",
-            "it": "Raffreddamento",
-            "sv": "Kyla",
-            "no": "Kjøling",
-            "es": "Frío",
-            "da": "Køling",
-            "ru": "Охлаждение",
-            "pl": "Chłodzenie",
-            "ko": "냉방",
-            "ar": "تبريد"
-          }
-        },
-        {
-          "id": "heat",
-          "title": {
-            "en": "Heat",
-            "nl": "Verwarmen",
-            "de": "Heizen",
-            "fr": "Chaud",
-            "it": "Riscaldamento",
-            "sv": "Värme",
-            "no": "Varme",
-            "es": "Calor",
-            "da": "Varme",
-            "ru": "Обогрев",
-            "pl": "Grzanie",
-            "ko": "난방",
-            "ar": "تدفئة"
-          }
-        },
-        {
-          "id": "dry",
-          "title": {
-            "en": "Dry",
-            "nl": "Ontvochtigen",
-            "de": "Entfeuchten",
-            "fr": "Déshumidification",
-            "it": "Deumidificazione",
-            "sv": "Avfuktning",
-            "no": "Avfukting",
-            "es": "Deshumidificar",
-            "da": "Affugtning",
-            "ru": "Осушение",
-            "pl": "Osuszanie",
-            "ko": "제습",
-            "ar": "إزالة الرطوبة"
-          }
-        },
-        {
-          "id": "fan_only",
-          "title": {
-            "en": "Fan only",
-            "nl": "Alleen ventilator",
-            "de": "Nur Lüfter",
-            "fr": "Ventilation seule",
-            "it": "Solo ventilazione",
-            "sv": "Endast fläkt",
-            "no": "Kun vifte",
-            "es": "Solo ventilador",
-            "da": "Kun ventilator",
-            "ru": "Только вентилятор",
-            "pl": "Tylko wentylator",
-            "ko": "송풍",
-            "ar": "مروحة فقط"
-          }
-        }
-      ]
-    },
-    "ac_status": {
-      "type": "string",
-      "title": {
-        "en": "Status",
-        "nl": "Status",
-        "de": "Status",
-        "fr": "État",
-        "it": "Stato",
-        "sv": "Status",
-        "no": "Status",
-        "es": "Estado",
-        "da": "Status",
-        "ru": "Состояние",
-        "pl": "Stan",
-        "ko": "상태",
-        "ar": "الحالة"
-      },
-      "getable": true,
-      "setable": false,
-      "uiComponent": "sensor"
-    }
-  }
+  ]
 }

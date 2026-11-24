@@ -8,5 +8,15 @@
     "yield_off_cool": "{{device}} ble slått av: hovedenheten {{master}} begynte å kjøle eller avfukte (gruppe {{group}}), og kjøling eller avfukting kan ikke gå samtidig med varme på én utedel.",
     "yield_fan_heat": "{{device}} ble satt til kun vifte: hovedenheten {{master}} begynte å varme (gruppe {{group}}), og varme kan ikke gå samtidig med kjøling eller avfukting på én utedel.",
     "yield_fan_cool": "{{device}} ble satt til kun vifte: hovedenheten {{master}} begynte å kjøle eller avfukte (gruppe {{group}}), og kjøling eller avfukting kan ikke gå samtidig med varme på én utedel."
+  },
+  "status": {
+    "modes": {
+      "off": "Av",
+      "auto": "Auto",
+      "cool": "Kjøling",
+      "heat": "Varme",
+      "dry": "Avfukting",
+      "fan_only": "Kun vifte"
+    }
   }
 }

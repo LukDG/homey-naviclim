@@ -14,7 +14,9 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; padding: 12px; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
-    h1 { font-size: 1.25rem; margin: 0 0 4px; }
+    .head { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; }
+    .logo { color: var(--accent); display: inline-flex; flex: none; }
+    h1 { font-size: 1.25rem; margin: 0; }
     .sub { color: var(--muted); font-size: .85rem; margin-bottom: 12px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: .85rem; }
@@ -33,7 +35,7 @@
   </style>
 </head>
 <body>
-  <h1 id="title"></h1>
+  <div class="head"><span class="logo"><svg width="28" height="28" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"> <path fill-rule="evenodd" d="M12 26h40a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7V33a7 7 0 0 1 7-7zm0 4a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h40a3 3 0 0 0 3-3V33a3 3 0 0 0-3-3H12z"/> <path d="M14 39h36a2 2 0 0 1 0 4H14a2 2 0 0 1 0-4z"/> <circle cx="48" cy="34.5" r="2.2"/> <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"> <path d="M24 17a11 11 0 0 1 16 0"/> <path d="M18 11a20 20 0 0 1 28 0"/> </g> <circle cx="32" cy="20.5" r="2.4"/> </svg></span><h1 id="title"></h1></div>
   <div class="sub"><span id="updated"></span> <button id="refresh"></button></div>
   <div class="chips" id="chips"></div>
   <div id="content"></div>

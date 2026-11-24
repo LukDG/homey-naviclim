@@ -8,5 +8,15 @@
     "yield_off_cool": "{{device}} został wyłączony: jednostka główna {{master}} zaczęła chłodzić lub osuszać (grupa {{group}}), a chłodzenie lub osuszanie nie może działać jednocześnie z grzaniem na jednej jednostce zewnętrznej.",
     "yield_fan_heat": "{{device}} został przełączony na samą wentylację: jednostka główna {{master}} zaczęła grzać (grupa {{group}}), a grzanie nie może działać jednocześnie z chłodzeniem lub osuszaniem na jednej jednostce zewnętrznej.",
     "yield_fan_cool": "{{device}} został przełączony na samą wentylację: jednostka główna {{master}} zaczęła chłodzić lub osuszać (grupa {{group}}), a chłodzenie lub osuszanie nie może działać jednocześnie z grzaniem na jednej jednostce zewnętrznej."
+  },
+  "status": {
+    "modes": {
+      "off": "Wył.",
+      "auto": "Auto",
+      "cool": "Chłodzenie",
+      "heat": "Grzanie",
+      "dry": "Osuszanie",
+      "fan_only": "Tylko wentylator"
+    }
   }
 }

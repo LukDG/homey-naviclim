@@ -1,6 +1,6 @@
 {
   "2026.1110.0": {
-    "en": "First version.",
+    "en": "First release.",
     "nl": "Eerste versie.",
     "de": "Erste Version.",
     "fr": "Première version.",
@@ -11,7 +11,7 @@
     "da": "Første version.",
     "ru": "Первая версия.",
     "pl": "Pierwsza wersja.",
-    "ko": "첫 번째 버전입니다.",
+    "ko": "첫 번째 버전.",
     "ar": "الإصدار الأول."
   },
   "2026.1112.0": {
@@ -44,7 +44,49 @@
     "ko": "Google Home, Apple Home, Alexa 지원이 개선되었습니다(온도조절기 모드 및 목표 온도). 기기를 온도조절기 또는 에어컨으로 표시하는 새 설정이 추가되었습니다.",
     "ar": "دعم أفضل لـ Google Home وApple Home وAlexa (وضع منظم الحرارة ودرجة الحرارة المستهدفة). إعداد جديد لعرض الجهاز كمنظم حرارة أو مكيف هواء."
   },
-  "2026.1114.1": {
-    "en": "Implemented Google Home support and tiles status."
+  "2026.1124.0": {
+    "en": "New status text on the tile showing the mode and temperature (for example \"Heating 27°\"). New app and device icons and images, a shorter description and a new support link.",
+    "nl": "Nieuwe statustekst op de tegel met de modus en temperatuur (bijvoorbeeld \"Verwarmen 27°\"). Nieuwe app- en apparaaticonen en -afbeeldingen, een kortere beschrijving en een nieuwe supportlink.",
+    "de": "Neuer Statustext auf der Kachel mit Modus und Temperatur (zum Beispiel „Heizen 27°“). Neue App- und Geräte-Icons und -Bilder, eine kürzere Beschreibung und ein neuer Support-Link.",
+    "fr": "Nouveau texte d’état sur la vignette indiquant le mode et la température (par exemple « Chauffage 27° »). Nouvelles icônes et images de l’app et de l’appareil, description plus courte et nouveau lien d’assistance.",
+    "it": "Nuovo testo di stato sul riquadro con modalità e temperatura (ad esempio «Riscaldamento 27°»). Nuove icone e immagini dell’app e del dispositivo, descrizione più breve e nuovo link di supporto.",
+    "sv": "Ny statustext på brickan som visar läge och temperatur (till exempel ”Värme 27°”). Nya app- och enhetsikoner och bilder, en kortare beskrivning och en ny supportlänk.",
+    "no": "Ny statustekst på flisen som viser modus og temperatur (for eksempel «Varme 27°»). Nye app- og enhetsikoner og bilder, en kortere beskrivelse og en ny støttelenke.",
+    "es": "Nuevo texto de estado en el icono con el modo y la temperatura (por ejemplo, «Calefacción 27°»). Nuevos iconos e imágenes de la app y del dispositivo, una descripción más corta y un nuevo enlace de soporte.",
+    "da": "Ny statustekst på feltet med tilstand og temperatur (for eksempel »Varme 27°«). Nye app- og enhedsikoner og billeder, en kortere beskrivelse og et nyt supportlink.",
+    "ru": "Новый текст статуса на плитке с режимом и температурой (например, «Обогрев 27°»). Новые значки и изображения приложения и устройства, более короткое описание и новая ссылка на поддержку.",
+    "pl": "Nowy tekst stanu na kafelku z trybem i temperaturą (na przykład „Grzanie 27°”). Nowe ikony i obrazy aplikacji i urządzenia, krótszy opis i nowy link do wsparcia.",
+    "ko": "타일에 모드와 온도를 보여주는 새 상태 문구가 추가되었습니다(예: \"난방 27°\"). 새 앱 및 기기 아이콘과 이미지, 더 짧은 설명, 새 지원 링크가 적용되었습니다.",
+    "ar": "نص حالة جديد على البطاقة يعرض الوضع ودرجة الحرارة (مثل «تدفئة 27°»). أيقونات وصور جديدة للتطبيق والجهاز ووصف أقصر ورابط دعم جديد."
+  },
+  "2026.1124.1": {
+    "en": "New status text on the tile showing the mode and temperature (for example \"Heating 27°\"). New app and device icons and images, a shorter description and a new support link.",
+    "nl": "Nieuwe statustekst op de tegel met de modus en temperatuur (bijvoorbeeld \"Verwarmen 27°\"). Nieuwe app- en apparaaticonen en -afbeeldingen, een kortere beschrijving en een nieuwe supportlink.",
+    "de": "Neuer Statustext auf der Kachel mit Modus und Temperatur (zum Beispiel „Heizen 27°“). Neue App- und Geräte-Icons und -Bilder, eine kürzere Beschreibung und ein neuer Support-Link.",
+    "fr": "Nouveau texte d’état sur la vignette indiquant le mode et la température (par exemple « Chauffage 27° »). Nouvelles icônes et images de l’app et de l’appareil, description plus courte et nouveau lien d’assistance.",
+    "it": "Nuovo testo di stato sul riquadro con modalità e temperatura (ad esempio «Riscaldamento 27°»). Nuove icone e immagini dell’app e del dispositivo, descrizione più breve e nuovo link di supporto.",
+    "sv": "Ny statustext på brickan som visar läge och temperatur (till exempel ”Värme 27°”). Nya app- och enhetsikoner och bilder, en kortare beskrivning och en ny supportlänk.",
+    "no": "Ny statustekst på flisen som viser modus og temperatur (for eksempel «Varme 27°»). Nye app- og enhetsikoner og bilder, en kortere beskrivelse og en ny støttelenke.",
+    "es": "Nuevo texto de estado en el icono con el modo y la temperatura (por ejemplo, «Calefacción 27°»). Nuevos iconos e imágenes de la app y del dispositivo, una descripción más corta y un nuevo enlace de soporte.",
+    "da": "Ny statustekst på feltet med tilstand og temperatur (for eksempel »Varme 27°«). Nye app- og enhedsikoner og billeder, en kortere beskrivelse og et nyt supportlink.",
+    "ru": "Новый текст статуса на плитке с режимом и температурой (например, «Обогрев 27°»). Новые значки и изображения приложения и устройства, более короткое описание и новая ссылка на поддержку.",
+    "pl": "Nowy tekst stanu na kafelku z trybem i temperaturą (na przykład „Grzanie 27°”). Nowe ikony i obrazy aplikacji i urządzenia, krótszy opis i nowy link do wsparcia.",
+    "ko": "타일에 모드와 온도를 보여주는 새 상태 문구가 추가되었습니다(예: \"난방 27°\"). 새 앱 및 기기 아이콘과 이미지, 더 짧은 설명, 새 지원 링크가 적용되었습니다.",
+    "ar": "نص حالة جديد على البطاقة يعرض الوضع ودرجة الحرارة (مثل «تدفئة 27°»). أيقونات وصور جديدة للتطبيق والجهاز ووصف أقصر ورابط دعم جديد."
+  },
+  "2026.1124.2": {
+    "en": "New status text on the tile showing the mode and temperature (for example \"Heating 27°\"). New app and device icons and images, a shorter description and a new support link.",
+    "nl": "Nieuwe statustekst op de tegel met de modus en temperatuur (bijvoorbeeld \"Verwarmen 27°\"). Nieuwe app- en apparaaticonen en -afbeeldingen, een kortere beschrijving en een nieuwe supportlink.",
+    "de": "Neuer Statustext auf der Kachel mit Modus und Temperatur (zum Beispiel „Heizen 27°“). Neue App- und Geräte-Icons und -Bilder, eine kürzere Beschreibung und ein neuer Support-Link.",
+    "fr": "Nouveau texte d’état sur la vignette indiquant le mode et la température (par exemple « Chauffage 27° »). Nouvelles icônes et images de l’app et de l’appareil, description plus courte et nouveau lien d’assistance.",
+    "it": "Nuovo testo di stato sul riquadro con modalità e temperatura (ad esempio «Riscaldamento 27°»). Nuove icone e immagini dell’app e del dispositivo, descrizione più breve e nuovo link di supporto.",
+    "sv": "Ny statustext på brickan som visar läge och temperatur (till exempel ”Värme 27°”). Nya app- och enhetsikoner och bilder, en kortare beskrivning och en ny supportlänk.",
+    "no": "Ny statustekst på flisen som viser modus og temperatur (for eksempel «Varme 27°»). Nye app- og enhetsikoner og bilder, en kortere beskrivelse og en ny støttelenke.",
+    "es": "Nuevo texto de estado en el icono con el modo y la temperatura (por ejemplo, «Calefacción 27°»). Nuevos iconos e imágenes de la app y del dispositivo, una descripción más corta y un nuevo enlace de soporte.",
+    "da": "Ny statustekst på feltet med tilstand og temperatur (for eksempel »Varme 27°«). Nye app- og enhedsikoner og billeder, en kortere beskrivelse og et nyt supportlink.",
+    "ru": "Новый текст статуса на плитке с режимом и температурой (например, «Обогрев 27°»). Новые значки и изображения приложения и устройства, более короткое описание и новая ссылка на поддержку.",
+    "pl": "Nowy tekst stanu na kafelku z trybem i temperaturą (na przykład „Grzanie 27°”). Nowe ikony i obrazy aplikacji i urządzenia, krótszy opis i nowy link do wsparcia.",
+    "ko": "타일에 모드와 온도를 보여주는 새 상태 문구가 추가되었습니다(예: \"난방 27°\"). 새 앱 및 기기 아이콘과 이미지, 더 짧은 설명, 새 지원 링크가 적용되었습니다.",
+    "ar": "نص حالة جديد على البطاقة يعرض الوضع ودرجة الحرارة (مثل «تدفئة 27°»). أيقونات وصور جديدة للتطبيق والجهاز ووصف أقصر ورابط دعم جديد."
   }
 }

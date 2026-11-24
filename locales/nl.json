@@ -8,5 +8,15 @@
     "yield_off_cool": "{{device}} is uitgeschakeld: hoofdunit {{master}} is gaan koelen of ontvochtigen (groep {{group}}) en koelen of ontvochtigen kan op één buitenunit niet samen met verwarmen.",
     "yield_fan_heat": "{{device}} is op alleen ventilator gezet: hoofdunit {{master}} is gaan verwarmen (groep {{group}}) en verwarmen kan op één buitenunit niet samen met koelen of ontvochtigen.",
     "yield_fan_cool": "{{device}} is op alleen ventilator gezet: hoofdunit {{master}} is gaan koelen of ontvochtigen (groep {{group}}) en koelen of ontvochtigen kan op één buitenunit niet samen met verwarmen."
+  },
+  "status": {
+    "modes": {
+      "off": "Uit",
+      "auto": "Auto",
+      "cool": "Koelen",
+      "heat": "Verwarmen",
+      "dry": "Ontvochtigen",
+      "fan_only": "Alleen ventilator"
+    }
   }
 }

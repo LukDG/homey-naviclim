@@ -8,5 +8,15 @@
     "yield_off_cool": "{{device}} stängdes av: huvudenheten {{master}} började kyla eller avfukta (grupp {{group}}), och kyla eller avfuktning kan inte köras samtidigt med värme på en utomhusenhet.",
     "yield_fan_heat": "{{device}} ställdes in på endast fläkt: huvudenheten {{master}} började värma (grupp {{group}}), och värme kan inte köras samtidigt med kyla eller avfuktning på en utomhusenhet.",
     "yield_fan_cool": "{{device}} ställdes in på endast fläkt: huvudenheten {{master}} började kyla eller avfukta (grupp {{group}}), och kyla eller avfuktning kan inte köras samtidigt med värme på en utomhusenhet."
+  },
+  "status": {
+    "modes": {
+      "off": "Av",
+      "auto": "Auto",
+      "cool": "Kyla",
+      "heat": "Värme",
+      "dry": "Avfuktning",
+      "fan_only": "Endast fläkt"
+    }
   }
 }

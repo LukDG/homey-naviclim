@@ -8,5 +8,15 @@
     "yield_off_cool": "{{device}} wurde ausgeschaltet: Hauptgerät {{master}} hat mit dem Kühlen oder Entfeuchten begonnen (Gruppe {{group}}), und Kühlen oder Entfeuchten kann an einem Außengerät nicht zusammen mit Heizen laufen.",
     "yield_fan_heat": "{{device}} wurde auf „Nur Lüfter“ gestellt: Hauptgerät {{master}} hat mit dem Heizen begonnen (Gruppe {{group}}), und Heizen kann an einem Außengerät nicht zusammen mit Kühlen oder Entfeuchten laufen.",
     "yield_fan_cool": "{{device}} wurde auf „Nur Lüfter“ gestellt: Hauptgerät {{master}} hat mit dem Kühlen oder Entfeuchten begonnen (Gruppe {{group}}), und Kühlen oder Entfeuchten kann an einem Außengerät nicht zusammen mit Heizen laufen."
+  },
+  "status": {
+    "modes": {
+      "off": "Aus",
+      "auto": "Auto",
+      "cool": "Kühlen",
+      "heat": "Heizen",
+      "dry": "Entfeuchten",
+      "fan_only": "Nur Lüfter"
+    }
   }
 }

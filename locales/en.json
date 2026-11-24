@@ -8,5 +8,15 @@
     "yield_off_cool": "{{device}} was switched off: master {{master}} started cooling or drying (group {{group}}) and cooling or drying cannot run together with heating on one outdoor unit.",
     "yield_fan_heat": "{{device}} was set to fan only: master {{master}} started heating (group {{group}}) and heating cannot run together with cooling or drying on one outdoor unit.",
     "yield_fan_cool": "{{device}} was set to fan only: master {{master}} started cooling or drying (group {{group}}) and cooling or drying cannot run together with heating on one outdoor unit."
+  },
+  "status": {
+    "modes": {
+      "off": "Off",
+      "auto": "Auto",
+      "cool": "Cool",
+      "heat": "Heat",
+      "dry": "Dry",
+      "fan_only": "Fan only"
+    }
   }
 }

@@ -8,5 +8,15 @@
     "yield_off_cool": "{{device}} a été éteint : le maître {{master}} a commencé à refroidir ou à déshumidifier (groupe {{group}}), et cela ne peut pas fonctionner en même temps que le chauffage sur une même unité extérieure.",
     "yield_fan_heat": "{{device}} a été mis en ventilation seule : le maître {{master}} a commencé à chauffer (groupe {{group}}), et le chauffage ne peut pas fonctionner en même temps que le refroidissement ou la déshumidification sur une même unité extérieure.",
     "yield_fan_cool": "{{device}} a été mis en ventilation seule : le maître {{master}} a commencé à refroidir ou à déshumidifier (groupe {{group}}), et cela ne peut pas fonctionner en même temps que le chauffage sur une même unité extérieure."
+  },
+  "status": {
+    "modes": {
+      "off": "Arrêt",
+      "auto": "Auto",
+      "cool": "Froid",
+      "heat": "Chaud",
+      "dry": "Déshumidification",
+      "fan_only": "Ventilation seule"
+    }
   }
 }
