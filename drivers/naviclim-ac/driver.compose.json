@@ -31,7 +31,11 @@
     "target_temperature.heating",
     "measure_temperature",
     "ac_fan_speed",
-    "ac_louver"
+    "ac_louver",
+    "ac_eco",
+    "ac_boost",
+    "ac_activity",
+    "ac_swing"
   ],
   "capabilitiesOptions": {
     "target_temperature.cooling": {

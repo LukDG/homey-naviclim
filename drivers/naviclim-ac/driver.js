@@ -1,12 +1,14 @@
 'use strict';
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const logger = require('../../lib/logger');
 
 class NaviclimAcDriver extends ZigBeeDriver {
 
   async onInit() {
+    logger.attach(this, 'driver');
     await super.onInit();
-    this.log('Naviclim AC driver initialised');
+    this.logInfo('Naviclim AC driver initialised');
   }
 
 }

@@ -18,5 +18,14 @@
       "dry": "Avfuktning",
       "fan_only": "Endast fläkt"
     }
+  },
+  "widget": {
+    "empty": "Inga luftkonditioneringar hittades",
+    "unavailable": "Ej tillgänglig",
+    "fan": "Fläkt",
+    "boost": "Boost",
+    "swing": "Svängning",
+    "activity": "Aktivitet",
+    "eco": "Eco"
   }
 }

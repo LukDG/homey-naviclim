@@ -31,18 +31,65 @@
     .note { color: var(--muted); font-size: .75rem; font-weight: 400; display: block; }
     .empty, .err { padding: 16px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
     .err { border-color: var(--bad); }
+    .tabs { display: flex; gap: 4px; margin: 0 0 12px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+    .tab { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; padding: 8px 14px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+    .count { display: inline-block; min-width: 1.4em; margin-inline-start: 6px; padding: 0 6px; border-radius: 999px; background: var(--bad); color: #fff; font-size: .7rem; line-height: 1.5; text-align: center; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .bar input { flex: 1 1 140px; min-width: 0; font: inherit; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
+    .meta { color: var(--muted); font-size: .75rem; margin-bottom: 8px; }
+    .log { background: var(--card); border: 1px solid var(--line); border-radius: 12px; max-height: 70vh; overflow: auto; font: 12px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .line { display: flex; gap: 8px; padding: 2px 10px; border-top: 1px solid var(--line); direction: ltr; text-align: left; }
+    .line:first-child { border-top: 0; }
+    .line .ts { color: var(--muted); flex: none; }
+    .line .src { color: var(--accent); flex: none; max-width: 12em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .line .msg { white-space: pre-wrap; word-break: break-word; min-width: 0; }
+    .line.error .msg { color: var(--bad); }
+    button[hidden], [hidden] { display: none !important; }
     button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 8px; padding: 4px 12px; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="head"><span class="logo"><svg width="28" height="28" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"> <path fill-rule="evenodd" d="M12 26h40a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7V33a7 7 0 0 1 7-7zm0 4a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h40a3 3 0 0 0 3-3V33a3 3 0 0 0-3-3H12z"/> <path d="M14 39h36a2 2 0 0 1 0 4H14a2 2 0 0 1 0-4z"/> <circle cx="48" cy="34.5" r="2.2"/> <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"> <path d="M24 17a11 11 0 0 1 16 0"/> <path d="M18 11a20 20 0 0 1 28 0"/> </g> <circle cx="32" cy="20.5" r="2.4"/> </svg></span><h1 id="title"></h1></div>
-  <div class="sub"><span id="updated"></span> <button id="refresh"></button></div>
-  <div class="chips" id="chips"></div>
-  <div id="content"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <div id="panel-status">
+    <div class="sub"><span id="updated"></span> <button id="refresh"></button></div>
+    <div class="chips" id="chips"></div>
+    <div id="content"></div>
+  </div>
+
+  <div id="panel-log" hidden>
+    <div class="bar">
+      <button id="pause"></button>
+      <button id="clear"></button>
+      <button id="copy"></button>
+      <button id="download"></button>
+      <input id="filter" type="search" autocomplete="off">
+    </div>
+    <div class="meta" id="logMeta"></div>
+    <div class="log" id="log"></div>
+    <div class="meta" id="logHint" style="margin-top:8px"></div>
+  </div>
 
 <script>
 const TEXT = {
   "en": {
+    "tabStatus": "Status",
+    "tabLog": "Log",
+    "tabZigbee": "Zigbee",
+    "tabErrors": "Errors",
+    "pause": "Pause",
+    "resume": "Resume",
+    "clear": "Clear",
+    "copy": "Copy",
+    "copied": "Copied",
+    "download": "Download",
+    "filter": "Filter…",
+    "logEmpty": "No log lines yet.",
+    "logSize": "{kb} KB of {max} KB · {n} lines",
+    "logHint": "Newest on top. The log lives in memory only and is emptied when the app restarts.",
+    "logError": "Could not load the log",
     "title": "Naviclim AC – status",
     "refresh": "Refresh",
     "updated": "Last updated",
@@ -110,6 +157,21 @@ const TEXT = {
     }
   },
   "nl": {
+    "tabStatus": "Status",
+    "tabLog": "Log",
+    "tabZigbee": "Zigbee",
+    "tabErrors": "Fouten",
+    "pause": "Pauze",
+    "resume": "Hervat",
+    "clear": "Wissen",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "download": "Downloaden",
+    "filter": "Filteren…",
+    "logEmpty": "Nog geen logregels.",
+    "logSize": "{kb} KB van {max} KB · {n} regels",
+    "logHint": "Nieuwste bovenaan. Het log staat alleen in het geheugen en wordt leeggemaakt als de app herstart.",
+    "logError": "Log kon niet worden geladen",
     "title": "Naviclim airco – status",
     "refresh": "Vernieuwen",
     "updated": "Laatst bijgewerkt",
@@ -177,6 +239,21 @@ const TEXT = {
     }
   },
   "de": {
+    "tabStatus": "Status",
+    "tabLog": "Protokoll",
+    "tabZigbee": "Zigbee",
+    "tabErrors": "Fehler",
+    "pause": "Pause",
+    "resume": "Fortsetzen",
+    "clear": "Löschen",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "download": "Herunterladen",
+    "filter": "Filtern…",
+    "logEmpty": "Noch keine Protokollzeilen.",
+    "logSize": "{kb} KB von {max} KB · {n} Zeilen",
+    "logHint": "Neueste oben. Das Protokoll liegt nur im Arbeitsspeicher und wird beim Neustart der App geleert.",
+    "logError": "Protokoll konnte nicht geladen werden",
     "title": "Naviclim Klimaanlage – Status",
     "refresh": "Aktualisieren",
     "updated": "Zuletzt aktualisiert",
@@ -244,6 +321,21 @@ const TEXT = {
     }
   },
   "fr": {
+    "tabStatus": "Statut",
+    "tabLog": "Journal",
+    "tabZigbee": "Zigbee",
+    "tabErrors": "Erreurs",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "clear": "Effacer",
+    "copy": "Copier",
+    "copied": "Copié",
+    "download": "Télécharger",
+    "filter": "Filtrer…",
+    "logEmpty": "Aucune ligne de journal pour l’instant.",
+    "logSize": "{kb} Ko sur {max} Ko · {n} lignes",
+    "logHint": "Plus récent en haut. Le journal reste en mémoire et est vidé au redémarrage de l’app.",
+    "logError": "Impossible de charger le journal",
     "title": "Climatiseur Naviclim – état",
     "refresh": "Actualiser",
     "updated": "Dernière mise à jour",
@@ -311,6 +403,21 @@ const TEXT = {
     }
   },
   "it": {
+    "tabStatus": "Stato",
+    "tabLog": "Log",
+    "tabZigbee": "Zigbee",
+    "tabErrors": "Errori",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "clear": "Cancella",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "download": "Scarica",
+    "filter": "Filtra…",
+    "logEmpty": "Ancora nessuna riga di log.",
+    "logSize": "{kb} KB di {max} KB · {n} righe",
+    "logHint": "Più recenti in alto. Il log resta solo in memoria e viene svuotato al riavvio dell’app.",
+    "logError": "Impossibile caricare il log",
     "title": "Condizionatore Naviclim – stato",
     "refresh": "Aggiorna",
     "updated": "Ultimo aggiornamento",
@@ -378,6 +485,21 @@ const TEXT = {
     }
   },
   "sv": {
+    "tabStatus": "Status",
+    "tabLog": "Logg",
+    "tabZigbee": "Zigbee",
+    "tabErrors": "Fel",
+    "pause": "Paus",
+    "resume": "Fortsätt",
+    "clear": "Rensa",
+    "copy": "Kopiera",
+    "copied": "Kopierat",
+    "download": "Ladda ner",
+    "filter": "Filtrera…",
+    "logEmpty": "Inga loggrader ännu.",
+    "logSize": "{kb} KB av {max} KB · {n} rader",
+    "logHint": "Senaste överst. Loggen finns bara i minnet och töms när appen startar om.",
+    "logError": "Det gick inte att läsa in loggen",
     "title": "Naviclim luftkonditionering – status",
     "refresh": "Uppdatera",
     "updated": "Senast uppdaterad",
@@ -445,6 +567,21 @@ const TEXT = {
     }
   },
   "no": {
+    "tabStatus": "Status",
+    "tabLog": "Logg",
+    "tabZigbee": "Zigbee",
+    "tabErrors": "Feil",
+    "pause": "Pause",
+    "resume": "Fortsett",
+    "clear": "Tøm",
+    "copy": "Kopier",
+    "copied": "Kopiert",
+    "download": "Last ned",
+    "filter": "Filtrer…",
+    "logEmpty": "Ingen logglinjer ennå.",
+    "logSize": "{kb} KB av {max} KB · {n} linjer",
+    "logHint": "Nyeste øverst. Loggen ligger bare i minnet og tømmes når appen starter på nytt.",
+    "logError": "Kunne ikke laste loggen",
     "title": "Naviclim klimaanlegg – status",
     "refresh": "Oppdater",
     "updated": "Sist oppdatert",
@@ -512,6 +649,21 @@ const TEXT = {
     }
   },
   "es": {
+    "tabStatus": "Estado",
+    "tabLog": "Registro",
+    "tabZigbee": "Zigbee",
+    "tabErrors": "Errores",
+    "pause": "Pausa",
+    "resume": "Reanudar",
+    "clear": "Borrar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "download": "Descargar",
+    "filter": "Filtrar…",
+    "logEmpty": "Aún no hay líneas de registro.",
+    "logSize": "{kb} KB de {max} KB · {n} líneas",
+    "logHint": "Lo más reciente arriba. El registro solo está en memoria y se vacía al reiniciar la app.",
+    "logError": "No se pudo cargar el registro",
     "title": "Aire acondicionado Naviclim – estado",
     "refresh": "Actualizar",
     "updated": "Última actualización",
@@ -579,6 +731,21 @@ const TEXT = {
     }
   },
   "da": {
+    "tabStatus": "Status",
+    "tabLog": "Log",
+    "tabZigbee": "Zigbee",
+    "tabErrors": "Fejl",
+    "pause": "Pause",
+    "resume": "Fortsæt",
+    "clear": "Ryd",
+    "copy": "Kopiér",
+    "copied": "Kopieret",
+    "download": "Download",
+    "filter": "Filtrér…",
+    "logEmpty": "Ingen loglinjer endnu.",
+    "logSize": "{kb} KB af {max} KB · {n} linjer",
+    "logHint": "Nyeste øverst. Loggen findes kun i hukommelsen og ryddes, når appen genstarter.",
+    "logError": "Loggen kunne ikke indlæses",
     "title": "Naviclim aircondition – status",
     "refresh": "Opdater",
     "updated": "Senest opdateret",
@@ -646,6 +813,21 @@ const TEXT = {
     }
   },
   "ru": {
+    "tabStatus": "Статус",
+    "tabLog": "Журнал",
+    "tabZigbee": "Zigbee",
+    "tabErrors": "Ошибки",
+    "pause": "Пауза",
+    "resume": "Продолжить",
+    "clear": "Очистить",
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "download": "Скачать",
+    "filter": "Фильтр…",
+    "logEmpty": "Записей в журнале пока нет.",
+    "logSize": "{kb} КБ из {max} КБ · строк: {n}",
+    "logHint": "Новые записи сверху. Журнал хранится только в памяти и очищается при перезапуске приложения.",
+    "logError": "Не удалось загрузить журнал",
     "title": "Кондиционер Naviclim – состояние",
     "refresh": "Обновить",
     "updated": "Последнее обновление",
@@ -713,6 +895,21 @@ const TEXT = {
     }
   },
   "pl": {
+    "tabStatus": "Status",
+    "tabLog": "Dziennik",
+    "tabZigbee": "Zigbee",
+    "tabErrors": "Błędy",
+    "pause": "Pauza",
+    "resume": "Wznów",
+    "clear": "Wyczyść",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "download": "Pobierz",
+    "filter": "Filtruj…",
+    "logEmpty": "Brak wpisów w dzienniku.",
+    "logSize": "{kb} KB z {max} KB · wierszy: {n}",
+    "logHint": "Najnowsze na górze. Dziennik jest tylko w pamięci i jest czyszczony po restarcie aplikacji.",
+    "logError": "Nie można wczytać dziennika",
     "title": "Klimatyzator Naviclim – stan",
     "refresh": "Odśwież",
     "updated": "Ostatnia aktualizacja",
@@ -780,6 +977,21 @@ const TEXT = {
     }
   },
   "ko": {
+    "tabStatus": "상태",
+    "tabLog": "로그",
+    "tabZigbee": "Zigbee",
+    "tabErrors": "오류",
+    "pause": "일시중지",
+    "resume": "계속",
+    "clear": "지우기",
+    "copy": "복사",
+    "copied": "복사됨",
+    "download": "다운로드",
+    "filter": "필터…",
+    "logEmpty": "아직 로그가 없습니다.",
+    "logSize": "{kb} KB / {max} KB · {n}줄",
+    "logHint": "최신 항목이 맨 위에 표시됩니다. 로그는 메모리에만 저장되며 앱을 다시 시작하면 지워집니다.",
+    "logError": "로그를 불러올 수 없습니다",
     "title": "Naviclim 에어컨 – 상태",
     "refresh": "새로고침",
     "updated": "마지막 업데이트",
@@ -847,6 +1059,21 @@ const TEXT = {
     }
   },
   "ar": {
+    "tabStatus": "الحالة",
+    "tabLog": "السجل",
+    "tabZigbee": "Zigbee",
+    "tabErrors": "الأخطاء",
+    "pause": "إيقاف مؤقت",
+    "resume": "استئناف",
+    "clear": "مسح",
+    "copy": "نسخ",
+    "copied": "تم النسخ",
+    "download": "تنزيل",
+    "filter": "تصفية…",
+    "logEmpty": "لا توجد أسطر في السجل بعد.",
+    "logSize": "{kb} كيلوبايت من {max} كيلوبايت · {n} سطر",
+    "logHint": "الأحدث في الأعلى. السجل محفوظ في الذاكرة فقط ويُمسح عند إعادة تشغيل التطبيق.",
+    "logError": "تعذر تحميل السجل",
     "title": "مكيف Naviclim – الحالة",
     "refresh": "تحديث",
     "updated": "آخر تحديث",
@@ -989,6 +1216,20 @@ function render(devices) {
   content.appendChild(grid);
 }
 
+const TABS = ['status', 'all', 'zigbee', 'errors'];
+const TAB_LABEL = { status: 'tabStatus', all: 'tabLog', zigbee: 'tabZigbee', errors: 'tabErrors' };
+const MAX_LINES = 3000; // shown in the page; the app itself keeps 256 KB
+
+function pad(n, w) { return String(n).padStart(w || 2, '0'); }
+function stamp(t) {
+  const d = new Date(t);
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}.${pad(d.getMilliseconds(), 3)}`;
+}
+function fullStamp(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${stamp(t)}`;
+}
+
 function onHomeyReady(Homey) {
   let lang = 'en';
   try { lang = String((Homey.getLanguage && Homey.getLanguage()) || navigator.language || 'en').slice(0, 2); } catch (e) { /* keep en */ }
@@ -999,6 +1240,7 @@ function onHomeyReady(Homey) {
   const btn = document.getElementById('refresh');
   btn.textContent = T.refresh;
 
+  // ------------------------------------------------------------ status tab
   function load() {
     Homey.api('GET', '/status', null, (err, devices) => {
       if (err) {
@@ -1013,11 +1255,159 @@ function onHomeyReady(Homey) {
     });
   }
 
+  // ------------------------------------------------------------ log tabs
+  let tab = 'status';
+  let lines = [];          // newest first, for the current tab
+  let lastId = 0;
+  let boot = null;
+  let paused = false;
+  let errorCount = 0;
+  let meta = null;
+  const logBox = document.getElementById('log');
+  const filterBox = document.getElementById('filter');
+
+  function lineText(l) { return `${fullStamp(l.t)} ${l.level === 'error' ? 'ERROR' : 'INFO '} [${l.src}] ${l.msg}`; }
+
+  function renderLog() {
+    const q = filterBox.value.trim().toLowerCase();
+    logBox.textContent = '';
+    const shown = q ? lines.filter((l) => lineText(l).toLowerCase().includes(q)) : lines;
+    if (!shown.length) logBox.appendChild(el('div', 'empty', T.logEmpty));
+    const frag = document.createDocumentFragment();
+    shown.forEach((l) => {
+      const row = el('div', `line ${l.level}`);
+      const ts = el('span', 'ts', stamp(l.t));
+      ts.title = fullStamp(l.t);
+      row.appendChild(ts);
+      row.appendChild(el('span', 'src', l.src));
+      row.appendChild(el('span', 'msg', l.msg));
+      frag.appendChild(row);
+    });
+    logBox.appendChild(frag);
+    if (meta) {
+      document.getElementById('logMeta').textContent = T.logSize
+        .replace('{kb}', (meta.bytes / 1024).toFixed(1)).replace('{max}', Math.round(meta.max / 1024)).replace('{n}', meta.count);
+    }
+  }
+
+  function fetchLog(full) {
+    if (tab === 'status') return;
+    if (full) { lines = []; lastId = 0; }
+    const asked = tab;
+    Homey.api('GET', `/logs?tab=${asked}&after=${lastId}`, null, (err, res) => {
+      if (asked !== tab) return; // tab changed meanwhile
+      if (err) {
+        logBox.textContent = '';
+        logBox.appendChild(el('div', 'err', `${T.logError}: ${err.message || err}`));
+        return;
+      }
+      if (boot !== null && res.boot !== boot) { boot = res.boot; fetchLog(true); return; } // app restarted
+      boot = res.boot;
+      meta = res;
+      if (res.last < lastId) { lines = []; lastId = 0; fetchLog(false); return; } // log was cleared elsewhere
+      lastId = res.last;
+      if (res.entries.length) lines = res.entries.concat(lines).slice(0, MAX_LINES);
+      renderLog();
+    });
+  }
+
+  // The red counter on the "Errors" tab, also while another tab is open.
+  function pollErrors() {
+    Homey.api('GET', '/logs?tab=errors&after=0', null, (err, res) => {
+      if (err || !res) return;
+      errorCount = res.entries.length;
+      drawTabs();
+    });
+  }
+
+  function drawTabs() {
+    const bar = document.getElementById('tabs');
+    bar.textContent = '';
+    TABS.forEach((id) => {
+      const b = el('button', 'tab', T[TAB_LABEL[id]]);
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', id === tab ? 'true' : 'false');
+      if (id === 'errors' && errorCount) b.appendChild(el('span', 'count', errorCount > 99 ? '99+' : errorCount));
+      b.addEventListener('click', () => selectTab(id));
+      bar.appendChild(b);
+    });
+  }
+
+  function selectTab(id) {
+    tab = id;
+    drawTabs();
+    document.getElementById('panel-status').hidden = id !== 'status';
+    document.getElementById('panel-log').hidden = id === 'status';
+    if (id === 'status') load(); else fetchLog(true);
+  }
+
+  function flash(button, text) {
+    const old = button.textContent;
+    button.textContent = text;
+    setTimeout(() => { button.textContent = old; }, 1200);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); } catch (e) { /* nothing more to try */ }
+    document.body.removeChild(area);
+  }
+
+  // What is currently shown, newest first, as plain text.
+  function visibleText() {
+    const q = filterBox.value.trim().toLowerCase();
+    return (q ? lines.filter((l) => lineText(l).toLowerCase().includes(q)) : lines).map(lineText).join('\n');
+  }
+
+  document.getElementById('pause').textContent = T.pause;
+  document.getElementById('clear').textContent = T.clear;
+  document.getElementById('copy').textContent = T.copy;
+  document.getElementById('download').textContent = T.download;
+  filterBox.placeholder = T.filter;
+  document.getElementById('logHint').textContent = T.logHint;
+
+  document.getElementById('pause').addEventListener('click', (e) => {
+    paused = !paused;
+    e.target.textContent = paused ? T.resume : T.pause;
+  });
+  document.getElementById('clear').addEventListener('click', () => {
+    Homey.api('DELETE', '/logs', null, () => { lines = []; lastId = 0; errorCount = 0; drawTabs(); fetchLog(true); });
+  });
+  document.getElementById('copy').addEventListener('click', (e) => {
+    Promise.resolve(copyText(visibleText())).then(() => flash(e.target, T.copied));
+  });
+  document.getElementById('download').addEventListener('click', () => {
+    const blob = new Blob([visibleText()], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `naviclim-${tab}-${fullStamp(Date.now()).replace(/[: ]/g, '-')}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  filterBox.addEventListener('input', renderLog);
+
   btn.addEventListener('click', load);
   document.getElementById('title').textContent = T.title;
   document.getElementById('updated').textContent = `${T.updated}: ${T.never}`;
+  drawTabs();
   load();
-  setInterval(load, 10000);
+  pollErrors();
+  setInterval(() => { if (tab === 'status') load(); }, 10000);
+  setInterval(() => { if (tab !== 'status' && !paused) fetchLog(false); }, 2000);
+  setInterval(pollErrors, 15000);
   Homey.ready();
 }
 </script>

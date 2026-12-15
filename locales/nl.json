@@ -18,5 +18,14 @@
       "dry": "Ontvochtigen",
       "fan_only": "Alleen ventilator"
     }
+  },
+  "widget": {
+    "empty": "Geen airco's gevonden",
+    "unavailable": "Niet beschikbaar",
+    "fan": "Ventilator",
+    "boost": "Boost",
+    "swing": "Zwaaien",
+    "activity": "Activiteit",
+    "eco": "Eco"
   }
 }

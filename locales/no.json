@@ -18,5 +18,14 @@
       "dry": "Avfukting",
       "fan_only": "Kun vifte"
     }
+  },
+  "widget": {
+    "empty": "Fant ingen klimaanlegg",
+    "unavailable": "Utilgjengelig",
+    "fan": "Vifte",
+    "boost": "Boost",
+    "swing": "Sving",
+    "activity": "Aktivitet",
+    "eco": "Eco"
   }
 }

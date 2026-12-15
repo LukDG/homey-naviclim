@@ -1,7 +1,7 @@
 {
   "id": "be.lukdg.naviclim",
-  "version": "2026.1124.2",
-  "compatibility": ">=12.0.0",
+  "version": "2026.1215.0",
+  "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
     "local"
@@ -54,6 +54,14 @@
     "getStatus": {
       "method": "GET",
       "path": "/status"
+    },
+    "getLogs": {
+      "method": "GET",
+      "path": "/logs"
+    },
+    "clearLogs": {
+      "method": "DELETE",
+      "path": "/logs"
     }
   },
   "tags": {
@@ -510,6 +518,94 @@
       "getable": true,
       "setable": false,
       "uiComponent": "sensor"
+    },
+    "ac_eco": {
+      "type": "boolean",
+      "title": {
+        "en": "Eco mode",
+        "nl": "Eco-modus",
+        "de": "Eco-Modus",
+        "fr": "Mode éco",
+        "it": "Modalità eco",
+        "sv": "Ekoläge",
+        "no": "Øko-modus",
+        "es": "Modo eco",
+        "da": "Øko-tilstand",
+        "ru": "Эко-режим",
+        "pl": "Tryb eco",
+        "ko": "에코 모드",
+        "ar": "الوضع الاقتصادي"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": false
+    },
+    "ac_boost": {
+      "type": "boolean",
+      "title": {
+        "en": "Boost mode",
+        "nl": "Boost-modus",
+        "de": "Boost-Modus",
+        "fr": "Mode boost",
+        "it": "Modalità boost",
+        "sv": "Boostläge",
+        "no": "Boost-modus",
+        "es": "Modo boost",
+        "da": "Boost-tilstand",
+        "ru": "Режим Boost",
+        "pl": "Tryb boost",
+        "ko": "부스트 모드",
+        "ar": "وضع التعزيز"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": false
+    },
+    "ac_activity": {
+      "type": "boolean",
+      "title": {
+        "en": "Activity mode",
+        "nl": "Activiteitsmodus",
+        "de": "Aktivitätsmodus",
+        "fr": "Mode activité",
+        "it": "Modalità attività",
+        "sv": "Aktivitetsläge",
+        "no": "Aktivitetsmodus",
+        "es": "Modo actividad",
+        "da": "Aktivitetstilstand",
+        "ru": "Режим активности",
+        "pl": "Tryb aktywności",
+        "ko": "활동 모드",
+        "ar": "وضع النشاط"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": false
+    },
+    "ac_swing": {
+      "type": "boolean",
+      "title": {
+        "en": "Louver swing",
+        "nl": "Lamellen zwaaien",
+        "de": "Lamellen-Schwenkung",
+        "fr": "Oscillation des volets",
+        "it": "Oscillazione alette",
+        "sv": "Svängande lameller",
+        "no": "Svingende lameller",
+        "es": "Oscilación de lamas",
+        "da": "Svingende lameller",
+        "ru": "Качание жалюзи",
+        "pl": "Ruch lameli",
+        "ko": "루버 스윙",
+        "ar": "تأرجح الفتحات"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": false
     }
   },
   "flow": {
@@ -1133,7 +1229,11 @@
         "target_temperature.heating",
         "measure_temperature",
         "ac_fan_speed",
-        "ac_louver"
+        "ac_louver",
+        "ac_eco",
+        "ac_boost",
+        "ac_activity",
+        "ac_swing"
       ],
       "capabilitiesOptions": {
         "target_temperature.cooling": {
@@ -1597,5 +1697,174 @@
       "id": "naviclim-ac",
       "icon": "/drivers/naviclim-ac/assets/icon.svg"
     }
-  ]
+  ],
+  "widgets": {
+    "ac-overview": {
+      "name": {
+        "en": "Air conditioners",
+        "nl": "Airco's",
+        "de": "Klimaanlagen",
+        "fr": "Climatiseurs",
+        "it": "Climatizzatori",
+        "sv": "Luftkonditionering",
+        "no": "Klimaanlegg",
+        "es": "Aires acondicionados",
+        "da": "Aircondition",
+        "ru": "Кондиционеры",
+        "pl": "Klimatyzatory",
+        "ko": "에어컨",
+        "ar": "المكيفات"
+      },
+      "height": 300,
+      "transparent": true,
+      "settings": [
+        {
+          "id": "device_1",
+          "type": "autocomplete",
+          "title": {
+            "en": "Air conditioner 1",
+            "nl": "Airco 1",
+            "de": "Klimaanlage 1",
+            "fr": "Climatiseur 1",
+            "it": "Climatizzatore 1",
+            "sv": "Luftkonditionering 1",
+            "no": "Klimaanlegg 1",
+            "es": "Aire acondicionado 1",
+            "da": "Aircondition 1",
+            "ru": "Кондиционер 1",
+            "pl": "Klimatyzator 1",
+            "ko": "에어컨 1",
+            "ar": "المكيف 1"
+          },
+          "hint": {
+            "en": "Leave all empty to show every air conditioner.",
+            "nl": "Laat alles leeg om alle airco's te tonen.",
+            "de": "Alle leer lassen, um alle Klimaanlagen anzuzeigen.",
+            "fr": "Laissez tout vide pour afficher tous les climatiseurs.",
+            "it": "Lascia tutto vuoto per mostrare tutti i climatizzatori.",
+            "sv": "Lämna alla tomma för att visa alla luftkonditioneringar.",
+            "no": "La alle stå tomme for å vise alle klimaanlegg.",
+            "es": "Déjalo todo vacío para mostrar todos los aires acondicionados.",
+            "da": "Lad alle være tomme for at vise alle airconditionanlæg.",
+            "ru": "Оставьте все пустым, чтобы показать все кондиционеры.",
+            "pl": "Pozostaw wszystko puste, aby pokazać wszystkie klimatyzatory.",
+            "ko": "모두 비워 두면 모든 에어컨이 표시됩니다.",
+            "ar": "اترك الكل فارغًا لعرض جميع المكيفات."
+          }
+        },
+        {
+          "id": "device_2",
+          "type": "autocomplete",
+          "title": {
+            "en": "Air conditioner 2",
+            "nl": "Airco 2",
+            "de": "Klimaanlage 2",
+            "fr": "Climatiseur 2",
+            "it": "Climatizzatore 2",
+            "sv": "Luftkonditionering 2",
+            "no": "Klimaanlegg 2",
+            "es": "Aire acondicionado 2",
+            "da": "Aircondition 2",
+            "ru": "Кондиционер 2",
+            "pl": "Klimatyzator 2",
+            "ko": "에어컨 2",
+            "ar": "المكيف 2"
+          },
+          "hint": {
+            "en": "Leave all empty to show every air conditioner.",
+            "nl": "Laat alles leeg om alle airco's te tonen.",
+            "de": "Alle leer lassen, um alle Klimaanlagen anzuzeigen.",
+            "fr": "Laissez tout vide pour afficher tous les climatiseurs.",
+            "it": "Lascia tutto vuoto per mostrare tutti i climatizzatori.",
+            "sv": "Lämna alla tomma för att visa alla luftkonditioneringar.",
+            "no": "La alle stå tomme for å vise alle klimaanlegg.",
+            "es": "Déjalo todo vacío para mostrar todos los aires acondicionados.",
+            "da": "Lad alle være tomme for at vise alle airconditionanlæg.",
+            "ru": "Оставьте все пустым, чтобы показать все кондиционеры.",
+            "pl": "Pozostaw wszystko puste, aby pokazać wszystkie klimatyzatory.",
+            "ko": "모두 비워 두면 모든 에어컨이 표시됩니다.",
+            "ar": "اترك الكل فارغًا لعرض جميع المكيفات."
+          }
+        },
+        {
+          "id": "device_3",
+          "type": "autocomplete",
+          "title": {
+            "en": "Air conditioner 3",
+            "nl": "Airco 3",
+            "de": "Klimaanlage 3",
+            "fr": "Climatiseur 3",
+            "it": "Climatizzatore 3",
+            "sv": "Luftkonditionering 3",
+            "no": "Klimaanlegg 3",
+            "es": "Aire acondicionado 3",
+            "da": "Aircondition 3",
+            "ru": "Кондиционер 3",
+            "pl": "Klimatyzator 3",
+            "ko": "에어컨 3",
+            "ar": "المكيف 3"
+          },
+          "hint": {
+            "en": "Leave all empty to show every air conditioner.",
+            "nl": "Laat alles leeg om alle airco's te tonen.",
+            "de": "Alle leer lassen, um alle Klimaanlagen anzuzeigen.",
+            "fr": "Laissez tout vide pour afficher tous les climatiseurs.",
+            "it": "Lascia tutto vuoto per mostrare tutti i climatizzatori.",
+            "sv": "Lämna alla tomma för att visa alla luftkonditioneringar.",
+            "no": "La alle stå tomme for å vise alle klimaanlegg.",
+            "es": "Déjalo todo vacío para mostrar todos los aires acondicionados.",
+            "da": "Lad alle være tomme for at vise alle airconditionanlæg.",
+            "ru": "Оставьте все пустым, чтобы показать все кондиционеры.",
+            "pl": "Pozostaw wszystko puste, aby pokazać wszystkie klimatyzatory.",
+            "ko": "모두 비워 두면 모든 에어컨이 표시됩니다.",
+            "ar": "اترك الكل فارغًا لعرض جميع المكيفات."
+          }
+        },
+        {
+          "id": "device_4",
+          "type": "autocomplete",
+          "title": {
+            "en": "Air conditioner 4",
+            "nl": "Airco 4",
+            "de": "Klimaanlage 4",
+            "fr": "Climatiseur 4",
+            "it": "Climatizzatore 4",
+            "sv": "Luftkonditionering 4",
+            "no": "Klimaanlegg 4",
+            "es": "Aire acondicionado 4",
+            "da": "Aircondition 4",
+            "ru": "Кондиционер 4",
+            "pl": "Klimatyzator 4",
+            "ko": "에어컨 4",
+            "ar": "المكيف 4"
+          },
+          "hint": {
+            "en": "Leave all empty to show every air conditioner.",
+            "nl": "Laat alles leeg om alle airco's te tonen.",
+            "de": "Alle leer lassen, um alle Klimaanlagen anzuzeigen.",
+            "fr": "Laissez tout vide pour afficher tous les climatiseurs.",
+            "it": "Lascia tutto vuoto per mostrare tutti i climatizzatori.",
+            "sv": "Lämna alla tomma för att visa alla luftkonditioneringar.",
+            "no": "La alle stå tomme for å vise alle klimaanlegg.",
+            "es": "Déjalo todo vacío para mostrar todos los aires acondicionados.",
+            "da": "Lad alle være tomme for at vise alle airconditionanlæg.",
+            "ru": "Оставьте все пустым, чтобы показать все кондиционеры.",
+            "pl": "Pozostaw wszystko puste, aby pokazać wszystkie klimatyzatory.",
+            "ko": "모두 비워 두면 모든 에어컨이 표시됩니다.",
+            "ar": "اترك الكل فارغًا لعرض جميع المكيفات."
+          }
+        }
+      ],
+      "api": {
+        "getAircos": {
+          "method": "GET",
+          "path": "/"
+        },
+        "control": {
+          "method": "POST",
+          "path": "/control"
+        }
+      }
+    }
+  }
 }

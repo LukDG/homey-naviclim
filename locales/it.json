@@ -18,5 +18,14 @@
       "dry": "Deumidificazione",
       "fan_only": "Solo ventilazione"
     }
+  },
+  "widget": {
+    "empty": "Nessun climatizzatore trovato",
+    "unavailable": "Non disponibile",
+    "fan": "Ventola",
+    "boost": "Boost",
+    "swing": "Swing",
+    "activity": "Attività",
+    "eco": "Eco"
   }
 }

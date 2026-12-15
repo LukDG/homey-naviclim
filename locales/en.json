@@ -18,5 +18,14 @@
       "dry": "Dry",
       "fan_only": "Fan only"
     }
+  },
+  "widget": {
+    "empty": "No air conditioners found",
+    "unavailable": "Unavailable",
+    "fan": "Fan",
+    "boost": "Boost",
+    "swing": "Swing",
+    "activity": "Activity",
+    "eco": "Eco"
   }
 }

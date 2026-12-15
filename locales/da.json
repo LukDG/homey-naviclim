@@ -18,5 +18,14 @@
       "dry": "Affugtning",
       "fan_only": "Kun ventilator"
     }
+  },
+  "widget": {
+    "empty": "Ingen aircondition fundet",
+    "unavailable": "Ikke tilgængelig",
+    "fan": "Ventilator",
+    "boost": "Boost",
+    "swing": "Sving",
+    "activity": "Aktivitet",
+    "eco": "Eco"
   }
 }

@@ -18,5 +18,14 @@
       "dry": "Deshumidificar",
       "fan_only": "Solo ventilador"
     }
+  },
+  "widget": {
+    "empty": "No se encontró ningún aire acondicionado",
+    "unavailable": "No disponible",
+    "fan": "Ventilador",
+    "boost": "Boost",
+    "swing": "Oscilación",
+    "activity": "Actividad",
+    "eco": "Eco"
   }
 }

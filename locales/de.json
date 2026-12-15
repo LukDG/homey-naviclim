@@ -18,5 +18,14 @@
       "dry": "Entfeuchten",
       "fan_only": "Nur Lüfter"
     }
+  },
+  "widget": {
+    "empty": "Keine Klimaanlagen gefunden",
+    "unavailable": "Nicht verfügbar",
+    "fan": "Lüfter",
+    "boost": "Boost",
+    "swing": "Swing",
+    "activity": "Aktivität",
+    "eco": "Eco"
   }
 }

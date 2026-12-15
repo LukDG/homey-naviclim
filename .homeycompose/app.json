@@ -1,7 +1,7 @@
 {
   "id": "be.lukdg.naviclim",
-  "version": "2026.1124.2",
-  "compatibility": ">=12.0.0",
+  "version": "2026.1215.0",
+  "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
     "local"
@@ -54,6 +54,14 @@
     "getStatus": {
       "method": "GET",
       "path": "/status"
+    },
+    "getLogs": {
+      "method": "GET",
+      "path": "/logs"
+    },
+    "clearLogs": {
+      "method": "DELETE",
+      "path": "/logs"
     }
   },
   "tags": {

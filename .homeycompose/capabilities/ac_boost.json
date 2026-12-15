@@ -1,0 +1,22 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Boost mode",
+    "nl": "Boost-modus",
+    "de": "Boost-Modus",
+    "fr": "Mode boost",
+    "it": "Modalità boost",
+    "sv": "Boostläge",
+    "no": "Boost-modus",
+    "es": "Modo boost",
+    "da": "Boost-tilstand",
+    "ru": "Режим Boost",
+    "pl": "Tryb boost",
+    "ko": "부스트 모드",
+    "ar": "وضع التعزيز"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": false
+}

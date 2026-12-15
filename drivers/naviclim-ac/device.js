@@ -2,6 +2,7 @@
 
 const { ZigBeeDevice } = require('homey-zigbeedriver');
 const { CLUSTER } = require('zigbee-clusters');
+const logger = require('../../lib/logger');
 require('../../lib/AtlanticThermostatCluster');
 require('../../lib/FanControlCluster');
 require('../../lib/AtlanticManufacturerCluster');
@@ -35,6 +36,11 @@ const familyOf = (mode) => FAMILY[mode] || null;
 
 class NaviclimAcDevice extends ZigBeeDevice {
 
+  async onInit() {
+    logger.attach(this, () => this.getName());
+    await super.onInit();
+  }
+
   async onNodeInit({ zclNode }) {
     this.zclNode = zclNode;
     const endpoint = zclNode.endpoints[ENDPOINT];
@@ -47,31 +53,41 @@ class NaviclimAcDevice extends ZigBeeDevice {
     // Capability added after the first release: make sure existing devices get it.
     if (!this.hasCapability('ac_louver')) await this.addCapability('ac_louver');
     const savedLouver = this.getStoreValue('louver');
-    if (savedLouver) this.setCapabilityValue('ac_louver', savedLouver).catch(this.error);
+    if (savedLouver) this.setCapabilityValue('ac_louver', savedLouver).catch(this.logError);
 
     // Standard capabilities that Google Home, Apple Home and Alexa understand (added for existing devices too).
-    for (const cap of ['thermostat_mode', 'target_temperature', 'ac_status']) {
+    for (const cap of ['thermostat_mode', 'target_temperature', 'ac_status', 'ac_eco', 'ac_boost', 'ac_activity', 'ac_swing']) {
       if (!this.hasCapability(cap)) await this.addCapability(cap);
     }
-    await this.setCapabilityOptions('thermostat_mode', { uiComponent: null }).catch(this.error); // ac_mode is the control in Homey
-    await this.setCapabilityOptions('target_temperature', { min: 16, max: 30, step: 0.5 }).catch(this.error);
+    await this.setCapabilityOptions('thermostat_mode', { uiComponent: null }).catch(this.logError); // ac_mode is the control in Homey
+    await this.setCapabilityOptions('target_temperature', { min: 16, max: 30, step: 0.5 }).catch(this.logError);
     await this._applyDeviceClass(this.getSetting('device_class'));
+
+    // Boost, activity and swing cannot be read back from the module: restore what was set last.
+    for (const cap of ['ac_boost', 'ac_activity', 'ac_swing']) {
+      this.setCapabilityValue(cap, !!this.getStoreValue(cap)).catch(this.logError);
+    }
 
     // --- Homey -> device ---
     this.registerCapabilityListener('onoff', (v) => this._setPower(v));
     this.registerCapabilityListener('ac_mode', (v) => this.setMode(v));
     this.registerCapabilityListener('ac_fan_speed', (v) => this.setFanSpeed(v));
     this.registerCapabilityListener('ac_louver', (v) => this.setLouver(v));
+    this.registerCapabilityListener('ac_eco', (v) => this.setEco(v));
+    this.registerCapabilityListener('ac_boost', (v) => this.setBoost(v));
+    this.registerCapabilityListener('ac_activity', (v) => this.setActivity(v));
+    this.registerCapabilityListener('ac_swing', (v) => this.setSwing(v));
     this.registerCapabilityListener('thermostat_mode', (v) => this._setThermostatMode(v));
     this.registerCapabilityListener('target_temperature', (v) => this.setMainTarget(v));
     this.registerCapabilityListener('target_temperature.cooling', (v) => this.setTargetTemperature('cooling', v));
     this.registerCapabilityListener('target_temperature.heating', (v) => this.setTargetTemperature('heating', v));
 
     // --- device -> Homey ---
-    this.thermostat.on('attr.localTemperature', (v) => this._onLocalTemperature(v));
+    this.thermostat.on('attr.localTemperature', (v) => { this._logReport('localTemperature', v); this._onLocalTemperature(v); });
     this.thermostat.on('attr.systemMode', (v) => this._onSystemMode(v));
-    this.thermostat.on('attr.occupiedCoolingSetpoint', (v) => this._onSetpoint('cooling', v));
-    this.thermostat.on('attr.occupiedHeatingSetpoint', (v) => this._onSetpoint('heating', v));
+    this.thermostat.on('attr.programingOperMode', (v) => this._onOperMode(v));
+    this.thermostat.on('attr.occupiedCoolingSetpoint', (v) => { this._logReport('occupiedCoolingSetpoint', v); this._onSetpoint('cooling', v); });
+    this.thermostat.on('attr.occupiedHeatingSetpoint', (v) => { this._logReport('occupiedHeatingSetpoint', v); this._onSetpoint('heating', v); });
     if (this.fan) {
       this.fan.on('attr.fanMode', (v) => this._onFanMode(v));
     }
@@ -84,7 +100,15 @@ class NaviclimAcDevice extends ZigBeeDevice {
 
     // Best-effort: log what the undocumented manufacturer cluster 0xFC03 offers
     // (louver position / quiet mode are probably in there).
-    this._discoverManufacturerCluster(endpoint).catch(this.error);
+    this._discoverManufacturerCluster(endpoint).catch(this.logError);
+  }
+
+  // Logs a Zigbee report, but only when the value changed (polling repeats the same value every minute).
+  _logReport(attr, value) {
+    this._reported = this._reported || {};
+    if (this._reported[attr] === value) return;
+    this._reported[attr] = value;
+    this.logInfo(`Report ${attr}:`, value);
   }
 
   onDeleted() {
@@ -111,7 +135,7 @@ class NaviclimAcDevice extends ZigBeeDevice {
         },
       ]);
     } catch (err) {
-      this.error('Could not configure attribute reporting (polling will be used):', err.message);
+      this.logError('Could not configure attribute reporting (polling will be used):', err.message);
     }
   }
 
@@ -122,7 +146,7 @@ class NaviclimAcDevice extends ZigBeeDevice {
         const res = await cluster.readAttributes([attr]);
         if (res && res[attr] !== undefined) cluster.emit(`attr.${attr}`, res[attr]);
       } catch (err) {
-        this.error(`Read ${attr} failed:`, err.message);
+        this.logError(`Read ${attr} failed:`, err.message);
       }
     };
 
@@ -130,22 +154,23 @@ class NaviclimAcDevice extends ZigBeeDevice {
     await read(this.thermostat, 'occupiedCoolingSetpoint');
     await read(this.thermostat, 'occupiedHeatingSetpoint');
     await read(this.thermostat, 'systemMode');
+    await read(this.thermostat, 'programingOperMode');
     await read(this.fan, 'fanMode');
   }
 
   async _discoverManufacturerCluster(endpoint) {
     const c = endpoint.clusters.atlanticManufacturer;
     if (!c) {
-      this.log('Cluster 0xFC03 is not exposed on endpoint 1');
+      this.logInfo('Cluster 0xFC03 is not exposed on endpoint 1');
       return;
     }
     for (const fn of ['discoverAttributes', 'discoverCommandsReceived', 'discoverCommandsGenerated']) {
       if (typeof c[fn] !== 'function') continue;
       try {
         const res = await c[fn]();
-        this.log(`0xFC03 ${fn}:`, JSON.stringify(res));
+        this.logInfo(`0xFC03 ${fn}:`, JSON.stringify(res));
       } catch (err) {
-        this.log(`0xFC03 ${fn} failed:`, err.message);
+        this.logInfo(`0xFC03 ${fn} failed:`, err.message);
       }
     }
   }
@@ -155,24 +180,24 @@ class NaviclimAcDevice extends ZigBeeDevice {
   _onLocalTemperature(raw) {
     this._lastSeen = Date.now();
     if (typeof raw !== 'number' || raw === -0x8000) return;
-    this.setCapabilityValue('measure_temperature', raw / 100).catch(this.error);
+    this.setCapabilityValue('measure_temperature', raw / 100).catch(this.logError);
   }
 
   _onSetpoint(kind, raw) {
     this._lastSeen = Date.now();
     if (typeof raw !== 'number') return;
     this._setpoints = { ...this._setpoints, [kind]: raw / 100 };
-    this.setCapabilityValue(`target_temperature.${kind}`, raw / 100).catch(this.error);
+    this.setCapabilityValue(`target_temperature.${kind}`, raw / 100).catch(this.logError);
     this._syncStandardCapabilities();
   }
 
   _onSystemMode(zclMode) {
     this._lastSeen = Date.now();
-    this.log('systemMode raw:', zclMode);
+    this.logInfo('systemMode raw:', zclMode);
     if (zclMode === 'off') {
       this._setOn(false, 'off');
-      this.setCapabilityValue('onoff', false).catch(this.error);
-      this.setCapabilityValue('ac_mode', 'off').catch(this.error);
+      this.setCapabilityValue('onoff', false).catch(this.logError);
+      this.setCapabilityValue('ac_mode', 'off').catch(this.logError);
       this._syncStandardCapabilities();
       return;
     }
@@ -181,9 +206,9 @@ class NaviclimAcDevice extends ZigBeeDevice {
     this._setOn(true, mode);
 
     this._lastActiveMode = mode;
-    this.setStoreValue('lastActiveMode', mode).catch(this.error);
-    this.setCapabilityValue('onoff', true).catch(this.error);
-    this.setCapabilityValue('ac_mode', mode).catch(this.error);
+    this.setStoreValue('lastActiveMode', mode).catch(this.logError);
+    this.setCapabilityValue('onoff', true).catch(this.logError);
+    this.setCapabilityValue('ac_mode', mode).catch(this.logError);
     this._syncStandardCapabilities();
     this._enforceOnPeers(mode);
   }
@@ -197,12 +222,12 @@ class NaviclimAcDevice extends ZigBeeDevice {
 
   _syncStandardCapabilities() {
     const mode = this._isOn() ? this._modeNow() : 'off';
-    this.setCapabilityValue('thermostat_mode', THERMOSTAT_MODE[mode] || 'auto').catch(this.error);
+    this.setCapabilityValue('thermostat_mode', THERMOSTAT_MODE[mode] || 'auto').catch(this.logError);
     const kind = this._mainKind();
     const setpoint = (this._setpoints || {})[kind] !== undefined
       ? this._setpoints[kind]
       : this.getCapabilityValue(`target_temperature.${kind}`);
-    if (typeof setpoint === 'number') this.setCapabilityValue('target_temperature', setpoint).catch(this.error);
+    if (typeof setpoint === 'number') this.setCapabilityValue('target_temperature', setpoint).catch(this.logError);
     this._updateStatusText(mode, setpoint);
   }
 
@@ -216,7 +241,7 @@ class NaviclimAcDevice extends ZigBeeDevice {
       if (!['en', 'ko'].includes(this.homey.i18n.getLanguage())) value = value.replace('.', ',');
       text = `${text} ${value}°`;
     }
-    this.setCapabilityValue('ac_status', text).catch(this.error);
+    this.setCapabilityValue('ac_status', text).catch(this.logError);
   }
 
   // thermostat_mode: off, heat, cool or auto (what voice assistants send). Heat/cool/auto also switch the unit on.
@@ -235,15 +260,15 @@ class NaviclimAcDevice extends ZigBeeDevice {
     if (this.getClass() === deviceClass) return;
     try {
       await this.setClass(deviceClass);
-      this.log(`Device class set to ${deviceClass}`);
+      this.logInfo(`Device class set to ${deviceClass}`);
     } catch (err) {
-      this.error('Could not set the device class:', err.message);
+      this.logError('Could not set the device class:', err.message);
     }
   }
 
   _onFanMode(zclFan) {
     this._lastSeen = Date.now();
-    this.log('fanMode raw:', zclFan);
+    this.logInfo('fanMode raw:', zclFan);
     let level;
     switch (zclFan) {
       case 'auto':
@@ -266,7 +291,7 @@ class NaviclimAcDevice extends ZigBeeDevice {
       default:
         return;
     }
-    this.setCapabilityValue('ac_fan_speed', level).catch(this.error);
+    this.setCapabilityValue('ac_fan_speed', level).catch(this.logError);
   }
 
   // ------------------------------------------------- Homey -> device actions
@@ -285,6 +310,7 @@ class NaviclimAcDevice extends ZigBeeDevice {
 
   async setMode(mode) {
     if (!MODE_TO_ZCL[mode]) throw new Error(`Unknown mode: ${mode}`);
+    this.logInfo('Set mode', mode);
     this._assertGroupAllows(mode);
     await this.thermostat.writeAttributes({ systemMode: MODE_TO_ZCL[mode] });
     this._onSystemMode(MODE_TO_ZCL[mode]);
@@ -303,10 +329,10 @@ class NaviclimAcDevice extends ZigBeeDevice {
     this._mode = mode;
     if (on && !this._onSince) {
       this._onSince = Date.now();
-      this.setStoreValue('onSince', this._onSince).catch(this.error);
+      this.setStoreValue('onSince', this._onSince).catch(this.logError);
     } else if (!on && this._onSince) {
       this._onSince = null;
-      this.setStoreValue('onSince', null).catch(this.error);
+      this.setStoreValue('onSince', null).catch(this.logError);
     }
   }
 
@@ -386,7 +412,7 @@ class NaviclimAcDevice extends ZigBeeDevice {
   _yieldToMaster(masterName, family) {
     const fanOnly = this.getSetting('conflict_action') === 'fan_only';
     const zcl = fanOnly ? 'fanOnly' : 'off';
-    this.log(`Group conflict: master "${masterName}" decides, switching this unit to ${zcl}`);
+    this.logInfo(`Group conflict: master "${masterName}" decides, switching this unit to ${zcl}`);
     this.thermostat.writeAttributes({ systemMode: zcl })
       .then(() => {
         this._onSystemMode(zcl);
@@ -394,7 +420,7 @@ class NaviclimAcDevice extends ZigBeeDevice {
           device: `**${this.getName()}**`, master: `**${masterName}**`, group: this._group(),
         }), 0);
       })
-      .catch((err) => this.error('Could not yield to the master:', err.message));
+      .catch((err) => this.logError('Could not yield to the master:', err.message));
   }
 
   // Writes a message to the Homey timeline (throttleMs 0 = always).
@@ -405,13 +431,14 @@ class NaviclimAcDevice extends ZigBeeDevice {
     this._lastNotified[key] = now;
     try {
       this.homey.notifications.createNotification({ excerpt })
-        .catch((err) => this.error('Could not write to the timeline:', err.message));
+        .catch((err) => this.logError('Could not write to the timeline:', err.message));
     } catch (err) {
-      this.error('Could not write to the timeline:', err.message);
+      this.logError('Could not write to the timeline:', err.message);
     }
   }
 
   async onSettings({ newSettings, changedKeys }) {
+    this.logInfo('Settings changed:', changedKeys.join(', '));
     if (changedKeys.includes('device_class')) {
       await this._applyDeviceClass(newSettings.device_class);
     }
@@ -433,10 +460,16 @@ class NaviclimAcDevice extends ZigBeeDevice {
       name: this.getName(),
       available: this.getAvailable(),
       ieee: data.ieeeAddress || null,
+      statusText: cap('ac_status'),
+      mainKind: this._mainKind(),
       onoff: cap('onoff'),
       mode: cap('ac_mode'),
       fanSpeed: cap('ac_fan_speed'),
       louver: cap('ac_louver'),
+      eco: cap('ac_eco'),
+      boost: cap('ac_boost'),
+      activity: cap('ac_activity'),
+      swing: cap('ac_swing'),
       targetCooling: cap('target_temperature.cooling'),
       targetHeating: cap('target_temperature.heating'),
       temperature: cap('measure_temperature'),
@@ -453,10 +486,11 @@ class NaviclimAcDevice extends ZigBeeDevice {
     const heating = kind === 'heating';
     const temperature = Number(value);
     if (!Number.isFinite(temperature)) throw new Error('Invalid temperature');
+    this.logInfo(`Set ${kind} target`, temperature);
 
     const limited = Math.min(30, Math.max(heating ? 16 : 18, temperature));
     const rounded = Math.round(limited * 2) / 2;
-    if (rounded !== temperature) this.log(`Target ${kind} ${temperature} adjusted to ${rounded}`);
+    if (rounded !== temperature) this.logInfo(`Target ${kind} ${temperature} adjusted to ${rounded}`);
 
     await this.thermostat.writeAttributes({
       [heating ? 'occupiedHeatingSetpoint' : 'occupiedCoolingSetpoint']: Math.round(rounded * 100),
@@ -470,21 +504,102 @@ class NaviclimAcDevice extends ZigBeeDevice {
     if (!this.fan) throw new Error('Fan control is not available on this device');
     const zcl = FAN_LEVEL_TO_ZCL[speed];
     if (!zcl) throw new Error(`Unknown fan speed: ${speed}`);
+    this.logInfo('Set fan speed', speed);
 
     if (speed === '1') {
       // Quiet: low fan + quiet switch on.
       await this.fan.writeAttributes({ fanMode: 'low' });
-      this.log('Writing quietFan = true');
+      this.logInfo('Writing quietFan = true');
       await this.fan.writeAttributes({ quietFan: true });
     } else {
       // Any other level: make sure quiet is off first (it cannot be read back).
       try {
-        this.log('Writing quietFan = false');
+        this.logInfo('Writing quietFan = false');
         await this.fan.writeAttributes({ quietFan: false });
       } catch (err) {
-        this.error('Could not switch quiet fan off:', err.message);
+        this.logError('Could not switch quiet fan off:', err.message);
       }
       await this.fan.writeAttributes({ fanMode: zcl });
+    }
+  }
+
+  // Eco mode = the "economy" bit of the standard programming operation mode attribute (value 4).
+  // The other bits (schedule) are left as the unit reports them.
+  _onOperMode(value) {
+    const bits = value && typeof value.toArray === 'function' ? value.toArray() : (Array.isArray(value) ? value : []);
+    this._operModeBits = bits.filter(Boolean);
+    const eco = this._operModeBits.includes('economy');
+    this.setCapabilityValue('ac_eco', eco).catch(this.logError);
+    if (eco) {
+      // eco excludes boost and activity (they cannot be read back, so forget them)
+      for (const cap of ['ac_boost', 'ac_activity']) {
+        if (this.getCapabilityValue(cap)) this._remember(cap, false).catch(this.logError);
+      }
+    }
+  }
+
+  // Eco, boost and activity are presets of the unit and exclude each other (the Zigbee2MQTT converter always
+  // writes all three: the chosen one on, the others off). Turning a preset on therefore switches the others off.
+  async setEco(on) {
+    const bits = new Set(this._operModeBits || []);
+    if (on) bits.add('economy'); else bits.delete('economy');
+    if (on) await this._clearPresets('eco');
+    this.logInfo('Writing programingOperMode =', [...bits]);
+    await this.thermostat.writeAttributes({ programingOperMode: [...bits] });
+    this._operModeBits = [...bits];
+    await this.setCapabilityValue('ac_eco', !!on);
+  }
+
+  async setBoost(on) {
+    if (on) await this._clearPresets('boost');
+    this.logInfo('Writing acBoost =', !!on);
+    await this.thermostat.writeAttributes({ acBoost: !!on });
+    await this._remember('ac_boost', !!on);
+  }
+
+  async setActivity(on) {
+    if (on) await this._clearPresets('activity');
+    this.logInfo('Writing acActivity =', on ? 'on' : 'off');
+    await this.thermostat.writeAttributes({ acActivity: on ? 'on' : 'off' });
+    await this._remember('ac_activity', !!on);
+  }
+
+  async setSwing(on) {
+    this.logInfo('Writing acSwing =', !!on);
+    await this.thermostat.writeAttributes({ acSwing: !!on });
+    await this._remember('ac_swing', !!on);
+  }
+
+  async _remember(capability, value) {
+    await this.setStoreValue(capability, value);
+    await this.setCapabilityValue(capability, value);
+  }
+
+  // Switch the other presets off (errors are logged, the preset the user asked for is still written afterwards).
+  async _clearPresets(keep) {
+    const off = {
+      eco: async () => {
+        const bits = (this._operModeBits || []).filter((b) => b !== 'economy');
+        await this.thermostat.writeAttributes({ programingOperMode: bits });
+        this._operModeBits = bits;
+        await this.setCapabilityValue('ac_eco', false);
+      },
+      boost: async () => {
+        await this.thermostat.writeAttributes({ acBoost: false });
+        await this._remember('ac_boost', false);
+      },
+      activity: async () => {
+        await this.thermostat.writeAttributes({ acActivity: 'off' });
+        await this._remember('ac_activity', false);
+      },
+    };
+    for (const name of Object.keys(off)) {
+      if (name === keep) continue;
+      try {
+        await off[name]();
+      } catch (err) {
+        this.logError(`Could not switch preset ${name} off:`, err.message);
+      }
     }
   }
 
@@ -493,7 +608,7 @@ class NaviclimAcDevice extends ZigBeeDevice {
     if (!known || !known.acLouverPosition) {
       throw new Error('Louver control is not available (thermostat cluster not extended)');
     }
-    this.log('Writing acLouverPosition =', position);
+    this.logInfo('Writing acLouverPosition =', position);
     await this.thermostat.writeAttributes({ acLouverPosition: position });
     // The module cannot report the louver position, so remember what we set.
     await this.setStoreValue('louver', position);

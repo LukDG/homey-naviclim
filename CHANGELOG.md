@@ -2,6 +2,211 @@
 
 These texts are also stored in `.homeychangelog.json`, which `homey app publish` reads automatically for the current version.
 
+## 2026.1215.0
+
+**English (en)**
+The widget preview images are now simple illustrations, as the App Store guidelines require.
+
+**Nederlands (nl)**
+De voorbeeldafbeeldingen van de widget zijn nu eenvoudige illustraties, zoals de richtlijnen van de App Store vragen.
+
+**Deutsch (de)**
+Die Vorschaubilder des Widgets sind jetzt einfache Illustrationen, wie es die App-Store-Richtlinien verlangen.
+
+**Français (fr)**
+Les aperçus du widget sont désormais de simples illustrations, comme l’exigent les consignes de l’App Store.
+
+**Italiano (it)**
+Le anteprime del widget sono ora semplici illustrazioni, come richiesto dalle linee guida dell’App Store.
+
+**Svenska (sv)**
+Widgetens förhandsbilder är nu enkla illustrationer, som App Store-riktlinjerna kräver.
+
+**Norsk (no)**
+Forhåndsbildene av widgeten er nå enkle illustrasjoner, slik App Store-retningslinjene krever.
+
+**Español (es)**
+Las vistas previas del widget ahora son ilustraciones sencillas, como exigen las directrices de la App Store.
+
+**Dansk (da)**
+Widgettens forhåndsbilleder er nu simple illustrationer, som App Store-retningslinjerne kræver.
+
+**Русский (ru)**
+Превью виджета теперь представляют собой простые иллюстрации, как требуют правила App Store.
+
+**Polski (pl)**
+Podglądy widżetu to teraz proste ilustracje, zgodnie z wytycznymi App Store.
+
+**한국어 (ko)**
+위젯 미리보기 이미지가 앱 스토어 가이드라인에 맞게 단순한 일러스트로 바뀌었습니다.
+
+**العربية (ar)**
+أصبحت صور معاينة الودجت الآن رسومًا بسيطة، كما تتطلب إرشادات متجر التطبيقات.
+
+## 2026.1129.0
+
+**English (en)**
+New log tab in the app settings (kept in memory, 256 KB, newest first) with Zigbee and Errors tabs.
+
+**Nederlands (nl)**
+Nieuw logtabblad in de app-instellingen (in het geheugen, 256 KB, nieuwste bovenaan) met tabs voor Zigbee en Fouten.
+
+**Deutsch (de)**
+Neuer Protokoll-Tab in den App-Einstellungen (im Arbeitsspeicher, 256 KB, neueste zuerst) mit Tabs für Zigbee und Fehler.
+
+**Français (fr)**
+Nouvel onglet journal dans les réglages de l’app (en mémoire, 256 Ko, le plus récent en premier) avec onglets Zigbee et Erreurs.
+
+**Italiano (it)**
+Nuova scheda log nelle impostazioni dell’app (in memoria, 256 KB, prima i più recenti) con schede Zigbee ed Errori.
+
+**Svenska (sv)**
+Ny loggflik i appens inställningar (i minnet, 256 KB, senaste först) med flikar för Zigbee och Fel.
+
+**Norsk (no)**
+Ny loggfane i appinnstillingene (i minnet, 256 KB, nyeste først) med faner for Zigbee og Feil.
+
+**Español (es)**
+Nueva pestaña de registro en los ajustes de la app (en memoria, 256 KB, lo más reciente primero) con pestañas Zigbee y Errores.
+
+**Dansk (da)**
+Ny logfane i appens indstillinger (i hukommelsen, 256 KB, nyeste først) med faner til Zigbee og Fejl.
+
+**Русский (ru)**
+Новая вкладка журнала в настройках приложения (в памяти, 256 КБ, новые сверху) с вкладками Zigbee и Ошибки.
+
+**Polski (pl)**
+Nowa karta dziennika w ustawieniach aplikacji (w pamięci, 256 KB, najnowsze na górze) z kartami Zigbee i Błędy.
+
+**한국어 (ko)**
+앱 설정에 로그 탭이 추가되었습니다(메모리 저장, 256 KB, 최신순). Zigbee 및 오류 탭도 있습니다.
+
+**العربية (ar)**
+تبويب سجل جديد في إعدادات التطبيق (في الذاكرة، 256 كيلوبايت، الأحدث أولاً) مع تبويبي Zigbee والأخطاء.
+
+## 2026.1127.2
+
+**English (en)**
+New dashboard widget to see and control one or more air conditioners (requires Homey 12.3.0 or newer). New Eco mode switch. New switches for boost mode, activity mode and louver swing.
+
+**Nederlands (nl)**
+Nieuwe dashboardwidget om één of meerdere airco's te bekijken en te bedienen (vereist Homey 12.3.0 of nieuwer). Nieuwe schakelaar voor de eco-modus. Nieuwe schakelaars voor boost-modus, activiteitsmodus en lamellen zwaaien.
+
+**Deutsch (de)**
+Neues Dashboard-Widget zum Anzeigen und Steuern einer oder mehrerer Klimaanlagen (erfordert Homey 12.3.0 oder neuer). Neuer Schalter für den Eco-Modus. Neue Schalter für Boost-Modus, Aktivitätsmodus und Lamellen-Schwenkung.
+
+**Français (fr)**
+Nouveau widget de tableau de bord pour voir et commander un ou plusieurs climatiseurs (nécessite Homey 12.3.0 ou plus récent). Nouvel interrupteur pour le mode éco. Nouveaux interrupteurs pour le mode boost, le mode activité et l’oscillation des volets.
+
+**Italiano (it)**
+Nuovo widget per la dashboard per vedere e controllare uno o più climatizzatori (richiede Homey 12.3.0 o successivo). Nuovo interruttore per la modalità eco. Nuovi interruttori per la modalità boost, la modalità attività e l’oscillazione delle alette.
+
+**Svenska (sv)**
+Ny instrumentpanelswidget för att se och styra en eller flera luftkonditioneringar (kräver Homey 12.3.0 eller nyare). Ny strömbrytare för ekoläge. Nya strömbrytare för boostläge, aktivitetsläge och svängande lameller.
+
+**Norsk (no)**
+Ny dashbordwidget for å se og styre ett eller flere klimaanlegg (krever Homey 12.3.0 eller nyere). Ny bryter for øko-modus. Nye brytere for boost-modus, aktivitetsmodus og svingende lameller.
+
+**Español (es)**
+Nuevo widget del panel para ver y controlar uno o varios aires acondicionados (requiere Homey 12.3.0 o posterior). Nuevo interruptor para el modo eco. Nuevos interruptores para el modo boost, el modo actividad y la oscilación de las lamas.
+
+**Dansk (da)**
+Ny dashboard-widget til at se og styre en eller flere airconditionanlæg (kræver Homey 12.3.0 eller nyere). Ny kontakt til øko-tilstand. Nye kontakter til boost-tilstand, aktivitetstilstand og svingende lameller.
+
+**Русский (ru)**
+Новый виджет для панели: просмотр и управление одним или несколькими кондиционерами (требуется Homey 12.3.0 или новее). Новый переключатель эко-режима. Новые переключатели режима Boost, режима активности и качания жалюзи.
+
+**Polski (pl)**
+Nowy widget pulpitu do podglądu i sterowania jednym lub kilkoma klimatyzatorami (wymaga Homey 12.3.0 lub nowszego). Nowy przełącznik trybu eco. Nowe przełączniki trybu boost, trybu aktywności i ruchu lameli.
+
+**한국어 (ko)**
+하나 이상의 에어컨을 확인하고 제어하는 새로운 대시보드 위젯이 추가되었습니다(Homey 12.3.0 이상 필요). 에코 모드 스위치가 추가되었습니다. 부스트 모드, 활동 모드, 루버 스윙 스위치가 추가되었습니다.
+
+**العربية (ar)**
+عنصر واجهة جديد للوحة المعلومات لعرض مكيف واحد أو أكثر والتحكم فيه (يتطلب Homey 12.3.0 أو أحدث). مفتاح جديد للوضع الاقتصادي. مفاتيح جديدة لوضع التعزيز ووضع النشاط وتأرجح الفتحات.
+
+## 2026.1127.1
+
+**English (en)**
+New dashboard widget to see and control one or more air conditioners (requires Homey 12.3.0 or newer). New Eco mode switch.
+
+**Nederlands (nl)**
+Nieuwe dashboardwidget om één of meerdere airco's te bekijken en te bedienen (vereist Homey 12.3.0 of nieuwer). Nieuwe schakelaar voor de eco-modus.
+
+**Deutsch (de)**
+Neues Dashboard-Widget zum Anzeigen und Steuern einer oder mehrerer Klimaanlagen (erfordert Homey 12.3.0 oder neuer). Neuer Schalter für den Eco-Modus.
+
+**Français (fr)**
+Nouveau widget de tableau de bord pour voir et commander un ou plusieurs climatiseurs (nécessite Homey 12.3.0 ou plus récent). Nouvel interrupteur pour le mode éco.
+
+**Italiano (it)**
+Nuovo widget per la dashboard per vedere e controllare uno o più climatizzatori (richiede Homey 12.3.0 o successivo). Nuovo interruttore per la modalità eco.
+
+**Svenska (sv)**
+Ny instrumentpanelswidget för att se och styra en eller flera luftkonditioneringar (kräver Homey 12.3.0 eller nyare). Ny strömbrytare för ekoläge.
+
+**Norsk (no)**
+Ny dashbordwidget for å se og styre ett eller flere klimaanlegg (krever Homey 12.3.0 eller nyere). Ny bryter for øko-modus.
+
+**Español (es)**
+Nuevo widget del panel para ver y controlar uno o varios aires acondicionados (requiere Homey 12.3.0 o posterior). Nuevo interruptor para el modo eco.
+
+**Dansk (da)**
+Ny dashboard-widget til at se og styre en eller flere airconditionanlæg (kræver Homey 12.3.0 eller nyere). Ny kontakt til øko-tilstand.
+
+**Русский (ru)**
+Новый виджет для панели: просмотр и управление одним или несколькими кондиционерами (требуется Homey 12.3.0 или новее). Новый переключатель эко-режима.
+
+**Polski (pl)**
+Nowy widget pulpitu do podglądu i sterowania jednym lub kilkoma klimatyzatorami (wymaga Homey 12.3.0 lub nowszego). Nowy przełącznik trybu eco.
+
+**한국어 (ko)**
+하나 이상의 에어컨을 확인하고 제어하는 새로운 대시보드 위젯이 추가되었습니다(Homey 12.3.0 이상 필요). 에코 모드 스위치가 추가되었습니다.
+
+**العربية (ar)**
+عنصر واجهة جديد للوحة المعلومات لعرض مكيف واحد أو أكثر والتحكم فيه (يتطلب Homey 12.3.0 أو أحدث). مفتاح جديد للوضع الاقتصادي.
+
+## 2026.1127.0
+
+**English (en)**
+New dashboard widget to see and control one or more air conditioners (requires Homey 12.3.0 or newer).
+
+**Nederlands (nl)**
+Nieuwe dashboardwidget om één of meerdere airco's te bekijken en te bedienen (vereist Homey 12.3.0 of nieuwer).
+
+**Deutsch (de)**
+Neues Dashboard-Widget zum Anzeigen und Steuern einer oder mehrerer Klimaanlagen (erfordert Homey 12.3.0 oder neuer).
+
+**Français (fr)**
+Nouveau widget de tableau de bord pour voir et commander un ou plusieurs climatiseurs (nécessite Homey 12.3.0 ou plus récent).
+
+**Italiano (it)**
+Nuovo widget per la dashboard per vedere e controllare uno o più climatizzatori (richiede Homey 12.3.0 o successivo).
+
+**Svenska (sv)**
+Ny instrumentpanelswidget för att se och styra en eller flera luftkonditioneringar (kräver Homey 12.3.0 eller nyare).
+
+**Norsk (no)**
+Ny dashbordwidget for å se og styre ett eller flere klimaanlegg (krever Homey 12.3.0 eller nyere).
+
+**Español (es)**
+Nuevo widget del panel para ver y controlar uno o varios aires acondicionados (requiere Homey 12.3.0 o posterior).
+
+**Dansk (da)**
+Ny dashboard-widget til at se og styre en eller flere airconditionanlæg (kræver Homey 12.3.0 eller nyere).
+
+**Русский (ru)**
+Новый виджет для панели: просмотр и управление одним или несколькими кондиционерами (требуется Homey 12.3.0 или новее).
+
+**Polski (pl)**
+Nowy widget pulpitu do podglądu i sterowania jednym lub kilkoma klimatyzatorami (wymaga Homey 12.3.0 lub nowszego).
+
+**한국어 (ko)**
+하나 이상의 에어컨을 확인하고 제어하는 새로운 대시보드 위젯이 추가되었습니다(Homey 12.3.0 이상 필요).
+
+**العربية (ar)**
+عنصر واجهة جديد للوحة المعلومات لعرض مكيف واحد أو أكثر والتحكم فيه (يتطلب Homey 12.3.0 أو أحدث).
+
 ## 2026.1124.2
 
 **English (en)**

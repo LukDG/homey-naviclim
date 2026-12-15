@@ -1,0 +1,22 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Activity mode",
+    "nl": "Activiteitsmodus",
+    "de": "Aktivitätsmodus",
+    "fr": "Mode activité",
+    "it": "Modalità attività",
+    "sv": "Aktivitetsläge",
+    "no": "Aktivitetsmodus",
+    "es": "Modo actividad",
+    "da": "Aktivitetstilstand",
+    "ru": "Режим активности",
+    "pl": "Tryb aktywności",
+    "ko": "활동 모드",
+    "ar": "وضع النشاط"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": false
+}

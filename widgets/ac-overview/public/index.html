@@ -1,0 +1,217 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    color-scheme: light dark;
+    --text: #1b1f24;
+    --muted: #667085;
+    --surface: rgba(255, 255, 255, 0.78);
+    --border: rgba(16, 24, 40, 0.10);
+    --chip: rgba(16, 24, 40, 0.06);
+    --chip-text: #344054;
+    --error: #d92d20;
+    --off: #98a2b3;
+    --heat: #e5484d;
+    --cool: #2f80ed;
+    --auto: #8e5bd9;
+    --dry: #12a39a;
+    --fan_only: #6b7a90;
+    --eco: #2e9e5b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #f2f4f7;
+      --muted: #a0a9b8;
+      --surface: rgba(30, 34, 41, 0.78);
+      --border: rgba(255, 255, 255, 0.12);
+      --chip: rgba(255, 255, 255, 0.09);
+      --chip-text: #d0d5dd;
+      --error: #f97066;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); font-size: 14px; }
+  #root { display: flex; flex-direction: column; gap: 8px; padding: 2px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; --accent: var(--off); }
+  .card.unavailable { opacity: 0.55; }
+  .top { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
+  .name { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .status { color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .now { color: var(--muted); font-size: 13px; }
+  .now b { color: var(--text); font-size: 20px; font-weight: 600; }
+  .stepper { display: flex; align-items: center; gap: 6px; }
+  .stepper .target { min-width: 52px; text-align: center; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stepper button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--chip); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+  .chips .label { color: var(--muted); font-size: 12px; margin-right: 2px; }
+  .chip { border: 0; border-radius: 999px; padding: 5px 9px; background: var(--chip); color: var(--chip-text); font: inherit; font-size: 12.5px; cursor: pointer; }
+  .chip.active { background: var(--accent); color: #fff; font-weight: 600; }
+  .chip.fan.active { background: var(--text); color: var(--surface); }
+  .chip:disabled, .stepper button:disabled { cursor: default; opacity: 0.5; }
+  .msg { color: var(--error); font-size: 12px; margin-top: 6px; }
+  .empty { color: var(--muted); text-align: center; padding: 18px 8px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var MODES = ['auto', 'cool', 'heat', 'dry', 'fan_only'];
+  var FANS = ['auto', '1', '2', '3', '4'];
+  var LIMITS = { heating: [16, 30], cooling: [18, 30] };
+
+  function onHomeyReady(Homey) {
+    var root = document.getElementById('root');
+    var ids = [];
+    var data = null;
+    var busy = {};
+    var errors = {};
+    var lastHeight = null;
+    var lang = (navigator.language || 'en').slice(0, 2);
+
+    function readIds() {
+      var settings = Homey.getSettings() || {};
+      ids = ['device_1', 'device_2', 'device_3', 'device_4']
+        .map(function (key) { return settings[key] && settings[key].id; })
+        .filter(Boolean);
+    }
+
+    function fmt(value) {
+      if (typeof value !== 'number') return '–';
+      var text = String(Math.round(value * 10) / 10);
+      return (lang === 'en' || lang === 'ko' ? text : text.replace('.', ',')) + '°';
+    }
+
+    function el(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function setHeight() {
+      var height = Math.ceil(root.getBoundingClientRect().height) + 4;
+      if (height && height !== lastHeight) {
+        lastHeight = height;
+        Homey.setHeight(height);
+      }
+    }
+
+    function call(aircoId, action, value) {
+      busy[aircoId] = true;
+      errors[aircoId] = null;
+      render();
+      return Homey.api('POST', '/control', { id: aircoId, action: action, value: value })
+        .then(function () { return load(); })
+        .catch(function (err) { errors[aircoId] = (err && err.message) || String(err); })
+        .then(function () { busy[aircoId] = false; render(); });
+    }
+
+    function render() {
+      if (!data) return;
+      root.textContent = '';
+      if (!data.aircos.length) {
+        root.appendChild(el('div', 'empty', data.texts.empty));
+        setHeight();
+        return;
+      }
+      data.aircos.forEach(function (a) {
+        var mode = a.available === false ? 'off' : (a.onoff ? a.mode : 'off') || 'off';
+        var card = el('div', 'card' + (a.available === false ? ' unavailable' : ''));
+        card.style.setProperty('--accent', 'var(--' + (mode === 'off' ? 'off' : mode) + ')');
+        var disabled = a.available === false || !!busy[a.ieee];
+
+        var top = el('div', 'top');
+        top.appendChild(el('span', 'dot'));
+        top.appendChild(el('span', 'name', a.name));
+        top.appendChild(el('span', 'status', a.available === false ? data.texts.unavailable : (a.statusText || data.labels[mode])));
+        card.appendChild(top);
+
+        var row = el('div', 'row');
+        var now = el('div', 'now');
+        var temp = el('b', null, fmt(a.temperature));
+        now.appendChild(temp);
+        row.appendChild(now);
+
+        if (mode !== 'fan_only') {
+          var kind = a.mainKind === 'heating' ? 'heating' : 'cooling';
+          var target = kind === 'heating' ? a.targetHeating : a.targetCooling;
+          var lim = LIMITS[kind];
+          var stepper = el('div', 'stepper');
+          var minus = el('button', null, '−');
+          var value = el('span', 'target', fmt(target));
+          var plus = el('button', null, '+');
+          minus.disabled = disabled || typeof target !== 'number' || target <= lim[0];
+          plus.disabled = disabled || typeof target !== 'number' || target >= lim[1];
+          minus.addEventListener('click', function () { call(a.ieee, 'target', target - 0.5); });
+          plus.addEventListener('click', function () { call(a.ieee, 'target', target + 0.5); });
+          stepper.appendChild(minus); stepper.appendChild(value); stepper.appendChild(plus);
+          row.appendChild(stepper);
+        }
+        card.appendChild(row);
+
+        var modes = el('div', 'chips');
+        ['off'].concat(MODES).forEach(function (m) {
+          var chip = el('button', 'chip' + (m === mode ? ' active' : ''), data.labels[m]);
+          chip.style.setProperty('--accent', 'var(--' + m + ')');
+          chip.disabled = disabled;
+          chip.addEventListener('click', function () { if (m !== mode) call(a.ieee, 'mode', m); });
+          modes.appendChild(chip);
+        });
+        card.appendChild(modes);
+
+        if (a.available !== false) {
+          var extras = el('div', 'chips');
+          [['eco', 'eco'], ['boost', 'boost'], ['activity', 'activity'], ['swing', 'swing']].forEach(function (pair) {
+            var key = pair[0];
+            if (typeof a[key] !== 'boolean') return;
+            var chip = el('button', 'chip' + (a[key] ? ' active' : ''), data.texts[key] || key);
+            chip.style.setProperty('--accent', 'var(--' + (key === 'eco' ? 'eco' : 'auto') + ')');
+            chip.disabled = disabled;
+            chip.addEventListener('click', function () { call(a.ieee, key, !a[key]); });
+            extras.appendChild(chip);
+          });
+          if (extras.childNodes.length) card.appendChild(extras);
+        }
+
+        if (a.available !== false && a.onoff) {
+          var fans = el('div', 'chips');
+          fans.appendChild(el('span', 'label', data.texts.fan));
+          FANS.forEach(function (f) {
+            var chip = el('button', 'chip fan' + (String(a.fanSpeed) === f ? ' active' : ''), f === 'auto' ? data.labels.auto : f);
+            chip.disabled = disabled;
+            chip.addEventListener('click', function () { call(a.ieee, 'fan', f); });
+            fans.appendChild(chip);
+          });
+          card.appendChild(fans);
+        }
+
+        if (errors[a.ieee]) card.appendChild(el('div', 'msg', errors[a.ieee]));
+        root.appendChild(card);
+      });
+      setHeight();
+    }
+
+    function load() {
+      var query = ids.length ? '?ids=' + encodeURIComponent(ids.join(',')) : '';
+      return Homey.api('GET', '/' + query)
+        .then(function (result) { data = result; render(); })
+        .catch(function (err) { console.error(err); });
+    }
+
+    readIds();
+    load().then(function () {
+      Homey.ready();
+      setHeight();
+    });
+    setInterval(load, 10000);
+  }
+</script>
+</body>
+</html>

@@ -18,5 +18,14 @@
       "dry": "Osuszanie",
       "fan_only": "Tylko wentylator"
     }
+  },
+  "widget": {
+    "empty": "Nie znaleziono klimatyzatorów",
+    "unavailable": "Niedostępny",
+    "fan": "Wentylator",
+    "boost": "Boost",
+    "swing": "Swing",
+    "activity": "Aktywność",
+    "eco": "Eco"
   }
 }

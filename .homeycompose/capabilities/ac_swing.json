@@ -1,0 +1,22 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Louver swing",
+    "nl": "Lamellen zwaaien",
+    "de": "Lamellen-Schwenkung",
+    "fr": "Oscillation des volets",
+    "it": "Oscillazione alette",
+    "sv": "Svängande lameller",
+    "no": "Svingende lameller",
+    "es": "Oscilación de lamas",
+    "da": "Svingende lameller",
+    "ru": "Качание жалюзи",
+    "pl": "Ruch lameli",
+    "ko": "루버 스윙",
+    "ar": "تأرجح الفتحات"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": false
+}
