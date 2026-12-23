@@ -2,6 +2,47 @@
 
 These texts are also stored in `.homeychangelog.json`, which `homey app publish` reads automatically for the current version.
 
+## 2026.1223.0
+
+**English (en)**
+In the log page of the app settings, Zigbee and Errors are now filters on one Log tab instead of separate tabs.
+
+**Nederlands (nl)**
+Op de logpagina in de app-instellingen zijn Zigbee en Fouten nu filters op één Log-tabblad in plaats van aparte tabbladen.
+
+**Deutsch (de)**
+Auf der Protokollseite der App-Einstellungen sind Zigbee und Fehler jetzt Filter auf einem Protokoll-Tab statt eigener Tabs.
+
+**Français (fr)**
+Dans la page du journal des réglages de l’app, Zigbee et Erreurs sont désormais des filtres d’un seul onglet Journal, et non plus des onglets séparés.
+
+**Italiano (it)**
+Nella pagina del log delle impostazioni dell’app, Zigbee ed Errori sono ora filtri di un’unica scheda Log invece di schede separate.
+
+**Svenska (sv)**
+På loggsidan i appens inställningar är Zigbee och Fel nu filter på en enda loggflik i stället för egna flikar.
+
+**Norsk (no)**
+På loggsiden i appinnstillingene er Zigbee og Feil nå filtre på én loggfane i stedet for egne faner.
+
+**Español (es)**
+En la página de registro de los ajustes de la app, Zigbee y Errores ahora son filtros de una sola pestaña de registro en lugar de pestañas separadas.
+
+**Dansk (da)**
+På logsiden i appens indstillinger er Zigbee og Fejl nu filtre på én logfane i stedet for separate faner.
+
+**Русский (ru)**
+На странице журнала в настройках приложения Zigbee и Ошибки теперь фильтры одной вкладки «Журнал», а не отдельные вкладки.
+
+**Polski (pl)**
+Na stronie dziennika w ustawieniach aplikacji Zigbee i Błędy są teraz filtrami jednej karty Dziennik, a nie osobnymi kartami.
+
+**한국어 (ko)**
+앱 설정의 로그 페이지에서 Zigbee와 오류가 별도 탭이 아닌 하나의 로그 탭 안의 필터로 바뀌었습니다.
+
+**العربية (ar)**
+في صفحة السجل ضمن إعدادات التطبيق، أصبح Zigbee والأخطاء مرشحين داخل تبويب سجل واحد بدلاً من تبويبين منفصلين.
+
 ## 2026.1215.0
 
 **English (en)**

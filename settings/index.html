@@ -37,6 +37,10 @@
     .count { display: inline-block; min-width: 1.4em; margin-inline-start: 6px; padding: 0 6px; border-radius: 999px; background: var(--bad); color: #fff; font-size: .7rem; line-height: 1.5; text-align: center; }
     .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
     .bar input { flex: 1 1 140px; min-width: 0; font: inherit; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
+    .seg { display: inline-flex; gap: 4px; flex: none; }
+    .seg button { border-radius: 999px; padding: 4px 12px; color: var(--muted); font-weight: 600; }
+    .seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .seg .count { background: #fff; color: var(--bad); }
     .meta { color: var(--muted); font-size: .75rem; margin-bottom: 8px; }
     .log { background: var(--card); border: 1px solid var(--line); border-radius: 12px; max-height: 70vh; overflow: auto; font: 12px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
     .line { display: flex; gap: 8px; padding: 2px 10px; border-top: 1px solid var(--line); direction: ltr; text-align: left; }
@@ -65,6 +69,7 @@
       <button id="clear"></button>
       <button id="copy"></button>
       <button id="download"></button>
+      <span class="seg" id="filters"></span>
       <input id="filter" type="search" autocomplete="off">
     </div>
     <div class="meta" id="logMeta"></div>
@@ -75,6 +80,7 @@
 <script>
 const TEXT = {
   "en": {
+    "filterAll": "All",
     "tabStatus": "Status",
     "tabLog": "Log",
     "tabZigbee": "Zigbee",
@@ -157,6 +163,7 @@ const TEXT = {
     }
   },
   "nl": {
+    "filterAll": "Alles",
     "tabStatus": "Status",
     "tabLog": "Log",
     "tabZigbee": "Zigbee",
@@ -239,6 +246,7 @@ const TEXT = {
     }
   },
   "de": {
+    "filterAll": "Alle",
     "tabStatus": "Status",
     "tabLog": "Protokoll",
     "tabZigbee": "Zigbee",
@@ -321,6 +329,7 @@ const TEXT = {
     }
   },
   "fr": {
+    "filterAll": "Tout",
     "tabStatus": "Statut",
     "tabLog": "Journal",
     "tabZigbee": "Zigbee",
@@ -403,6 +412,7 @@ const TEXT = {
     }
   },
   "it": {
+    "filterAll": "Tutti",
     "tabStatus": "Stato",
     "tabLog": "Log",
     "tabZigbee": "Zigbee",
@@ -485,6 +495,7 @@ const TEXT = {
     }
   },
   "sv": {
+    "filterAll": "Alla",
     "tabStatus": "Status",
     "tabLog": "Logg",
     "tabZigbee": "Zigbee",
@@ -567,6 +578,7 @@ const TEXT = {
     }
   },
   "no": {
+    "filterAll": "Alle",
     "tabStatus": "Status",
     "tabLog": "Logg",
     "tabZigbee": "Zigbee",
@@ -649,6 +661,7 @@ const TEXT = {
     }
   },
   "es": {
+    "filterAll": "Todo",
     "tabStatus": "Estado",
     "tabLog": "Registro",
     "tabZigbee": "Zigbee",
@@ -731,6 +744,7 @@ const TEXT = {
     }
   },
   "da": {
+    "filterAll": "Alle",
     "tabStatus": "Status",
     "tabLog": "Log",
     "tabZigbee": "Zigbee",
@@ -813,6 +827,7 @@ const TEXT = {
     }
   },
   "ru": {
+    "filterAll": "Все",
     "tabStatus": "Статус",
     "tabLog": "Журнал",
     "tabZigbee": "Zigbee",
@@ -895,6 +910,7 @@ const TEXT = {
     }
   },
   "pl": {
+    "filterAll": "Wszystko",
     "tabStatus": "Status",
     "tabLog": "Dziennik",
     "tabZigbee": "Zigbee",
@@ -977,6 +993,7 @@ const TEXT = {
     }
   },
   "ko": {
+    "filterAll": "전체",
     "tabStatus": "상태",
     "tabLog": "로그",
     "tabZigbee": "Zigbee",
@@ -1059,6 +1076,7 @@ const TEXT = {
     }
   },
   "ar": {
+    "filterAll": "الكل",
     "tabStatus": "الحالة",
     "tabLog": "السجل",
     "tabZigbee": "Zigbee",
@@ -1216,8 +1234,10 @@ function render(devices) {
   content.appendChild(grid);
 }
 
-const TABS = ['status', 'all', 'zigbee', 'errors'];
-const TAB_LABEL = { status: 'tabStatus', all: 'tabLog', zigbee: 'tabZigbee', errors: 'tabErrors' };
+const TABS = ['status', 'log'];
+const TAB_LABEL = { status: 'tabStatus', log: 'tabLog' };
+const FILTERS = ['all', 'zigbee', 'errors'];
+const FILTER_LABEL = { all: 'filterAll', zigbee: 'tabZigbee', errors: 'tabErrors' };
 const MAX_LINES = 3000; // shown in the page; the app itself keeps 256 KB
 
 function pad(n, w) { return String(n).padStart(w || 2, '0'); }
@@ -1257,6 +1277,7 @@ function onHomeyReady(Homey) {
 
   // ------------------------------------------------------------ log tabs
   let tab = 'status';
+  let level = 'all';       // all | zigbee | errors, applied in the page
   let lines = [];          // newest first, for the current tab
   let lastId = 0;
   let boot = null;
@@ -1266,12 +1287,18 @@ function onHomeyReady(Homey) {
   const logBox = document.getElementById('log');
   const filterBox = document.getElementById('filter');
 
+  function isShown(l) {
+    if (level === 'errors' && l.level !== 'error') return false;
+    if (level === 'zigbee' && !l.zigbee) return false;
+    const q = filterBox.value.trim().toLowerCase();
+    return !q || lineText(l).toLowerCase().includes(q);
+  }
+
   function lineText(l) { return `${fullStamp(l.t)} ${l.level === 'error' ? 'ERROR' : 'INFO '} [${l.src}] ${l.msg}`; }
 
   function renderLog() {
-    const q = filterBox.value.trim().toLowerCase();
     logBox.textContent = '';
-    const shown = q ? lines.filter((l) => lineText(l).toLowerCase().includes(q)) : lines;
+    const shown = lines.filter(isShown);
     if (!shown.length) logBox.appendChild(el('div', 'empty', T.logEmpty));
     const frag = document.createDocumentFragment();
     shown.forEach((l) => {
@@ -1294,7 +1321,7 @@ function onHomeyReady(Homey) {
     if (tab === 'status') return;
     if (full) { lines = []; lastId = 0; }
     const asked = tab;
-    Homey.api('GET', `/logs?tab=${asked}&after=${lastId}`, null, (err, res) => {
+    Homey.api('GET', `/logs?tab=all&after=${lastId}`, null, (err, res) => {
       if (asked !== tab) return; // tab changed meanwhile
       if (err) {
         logBox.textContent = '';
@@ -1317,6 +1344,7 @@ function onHomeyReady(Homey) {
       if (err || !res) return;
       errorCount = res.entries.length;
       drawTabs();
+      drawFilters();
     });
   }
 
@@ -1327,9 +1355,21 @@ function onHomeyReady(Homey) {
       const b = el('button', 'tab', T[TAB_LABEL[id]]);
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', id === tab ? 'true' : 'false');
-      if (id === 'errors' && errorCount) b.appendChild(el('span', 'count', errorCount > 99 ? '99+' : errorCount));
+      if (id === 'log' && errorCount) b.appendChild(el('span', 'count', errorCount > 99 ? '99+' : errorCount));
       b.addEventListener('click', () => selectTab(id));
       bar.appendChild(b);
+    });
+  }
+
+  function drawFilters() {
+    const box = document.getElementById('filters');
+    box.textContent = '';
+    FILTERS.forEach((id) => {
+      const b = el('button', null, T[FILTER_LABEL[id]]);
+      b.setAttribute('aria-pressed', id === level ? 'true' : 'false');
+      if (id === 'errors' && errorCount) b.appendChild(el('span', 'count', errorCount > 99 ? '99+' : errorCount));
+      b.addEventListener('click', () => { level = id; drawFilters(); renderLog(); });
+      box.appendChild(b);
     });
   }
 
@@ -1366,8 +1406,7 @@ function onHomeyReady(Homey) {
 
   // What is currently shown, newest first, as plain text.
   function visibleText() {
-    const q = filterBox.value.trim().toLowerCase();
-    return (q ? lines.filter((l) => lineText(l).toLowerCase().includes(q)) : lines).map(lineText).join('\n');
+    return lines.filter(isShown).map(lineText).join('\n');
   }
 
   document.getElementById('pause').textContent = T.pause;
@@ -1382,7 +1421,7 @@ function onHomeyReady(Homey) {
     e.target.textContent = paused ? T.resume : T.pause;
   });
   document.getElementById('clear').addEventListener('click', () => {
-    Homey.api('DELETE', '/logs', null, () => { lines = []; lastId = 0; errorCount = 0; drawTabs(); fetchLog(true); });
+    Homey.api('DELETE', '/logs', null, () => { lines = []; lastId = 0; errorCount = 0; drawTabs(); drawFilters(); fetchLog(true); });
   });
   document.getElementById('copy').addEventListener('click', (e) => {
     Promise.resolve(copyText(visibleText())).then(() => flash(e.target, T.copied));
@@ -1391,7 +1430,7 @@ function onHomeyReady(Homey) {
     const blob = new Blob([visibleText()], { type: 'text/plain;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `naviclim-${tab}-${fullStamp(Date.now()).replace(/[: ]/g, '-')}.txt`;
+    a.download = `naviclim-log${level === 'all' ? '' : `-${level}`}-${fullStamp(Date.now()).replace(/[: ]/g, '-')}.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -1403,6 +1442,7 @@ function onHomeyReady(Homey) {
   document.getElementById('title').textContent = T.title;
   document.getElementById('updated').textContent = `${T.updated}: ${T.never}`;
   drawTabs();
+  drawFilters();
   load();
   pollErrors();
   setInterval(() => { if (tab === 'status') load(); }, 10000);

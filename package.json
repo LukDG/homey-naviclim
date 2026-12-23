@@ -1,6 +1,6 @@
 {
   "name": "be.lukdg.naviclim",
-  "version": "2026.1215.0",
+  "version": "2026.1223.0",
   "private": true,
   "dependencies": {
     "homey-zigbeedriver": "2.3.0",

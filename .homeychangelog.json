@@ -163,5 +163,20 @@
     "pl": "Podglądy widżetu to teraz proste ilustracje, zgodnie z wytycznymi App Store.",
     "ko": "위젯 미리보기 이미지가 앱 스토어 가이드라인에 맞게 단순한 일러스트로 바뀌었습니다.",
     "ar": "أصبحت صور معاينة الودجت الآن رسومًا بسيطة، كما تتطلب إرشادات متجر التطبيقات."
+  },
+  "2026.1223.0": {
+    "en": "In the log page of the app settings, Zigbee and Errors are now filters on one Log tab instead of separate tabs.",
+    "nl": "Op de logpagina in de app-instellingen zijn Zigbee en Fouten nu filters op één Log-tabblad in plaats van aparte tabbladen.",
+    "de": "Auf der Protokollseite der App-Einstellungen sind Zigbee und Fehler jetzt Filter auf einem Protokoll-Tab statt eigener Tabs.",
+    "fr": "Dans la page du journal des réglages de l’app, Zigbee et Erreurs sont désormais des filtres d’un seul onglet Journal, et non plus des onglets séparés.",
+    "it": "Nella pagina del log delle impostazioni dell’app, Zigbee ed Errori sono ora filtri di un’unica scheda Log invece di schede separate.",
+    "sv": "På loggsidan i appens inställningar är Zigbee och Fel nu filter på en enda loggflik i stället för egna flikar.",
+    "no": "På loggsiden i appinnstillingene er Zigbee og Feil nå filtre på én loggfane i stedet for egne faner.",
+    "es": "En la página de registro de los ajustes de la app, Zigbee y Errores ahora son filtros de una sola pestaña de registro en lugar de pestañas separadas.",
+    "da": "På logsiden i appens indstillinger er Zigbee og Fejl nu filtre på én logfane i stedet for separate faner.",
+    "ru": "На странице журнала в настройках приложения Zigbee и Ошибки теперь фильтры одной вкладки «Журнал», а не отдельные вкладки.",
+    "pl": "Na stronie dziennika w ustawieniach aplikacji Zigbee i Błędy są teraz filtrami jednej karty Dziennik, a nie osobnymi kartami.",
+    "ko": "앱 설정의 로그 페이지에서 Zigbee와 오류가 별도 탭이 아닌 하나의 로그 탭 안의 필터로 바뀌었습니다.",
+    "ar": "في صفحة السجل ضمن إعدادات التطبيق، أصبح Zigbee والأخطاء مرشحين داخل تبويب سجل واحد بدلاً من تبويبين منفصلين."
   }
 }
